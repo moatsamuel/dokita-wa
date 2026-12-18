@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add, edit and manage doctor accounts and licence details.">
+  <title>Manage doctors | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/patient.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Shared portal sidebar and top bar for backend templating. -->
+  <aside id="admin-desktop-navigation" aria-labelledby="admin-desktop-navigation-title" class="portal-desktop-sidebar fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+      </div>
+      <h2 id="admin-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="doctors.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="specialties.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <aside id="admin-navigation" tabindex="-1" aria-hidden="true" aria-labelledby="admin-navigation-title" class="portal-drawer fixed inset-y-0 left-0 z-50 w-64! -translate-x-full transition-transform lg:hidden overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+        <button class="icon-button" type="button" data-drawer-hide="admin-navigation" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 id="admin-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="doctors.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="specialties.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <div class="min-h-screen lg:pl-64">
+    <header class="relative z-30 border-b border-[#E5E2DC] bg-white">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[82rem] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:px-10">
+        <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="admin-navigation" data-drawer-toggle="admin-navigation" data-drawer-placement="left" aria-controls="admin-navigation" aria-label="Open administrator navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Administrator portal</span>
+        <div class="ml-auto">
+          <button id="admin-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="admin-account-menu" data-dropdown-placement="bottom-end" aria-controls="admin-account-menu">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
+            <span class="text-xs font-bold sm:text-sm">Amaka Okonkwo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="admin-account-menu" class="portal-account-menu panel hidden z-40 min-w-40 p-1 shadow-sm" aria-labelledby="admin-account-button">
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="../auth/login.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6m-1-8h11m-4-4 4 4-4 4"/></svg> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="portal-main">
+      <div class="flex flex-wrap items-start justify-between gap-x-4">
+      <header class="mb-7 sm:mb-9">
+        <h1 class="display portal-title">Doctors</h1>
+        <p class="mt-3 max-w-2xl muted">Manage professional details, accreditation status, and consultation fees.</p>
+      </header>
+        <button class="button mb-4 shrink-0 sm:mt-2" type="button" data-modal-target="add-doctor" data-modal-toggle="add-doctor" aria-haspopup="dialog">Add Doctor</button>
+      </div>
+      <section aria-label="Doctor directory">
+        <div class="panel relative overflow-x-auto">
+          <table class="portal-table w-full min-w-[52rem] text-left text-sm">
+            <caption class="sr-only">Doctors</caption>
+            <thead class="bg-[#F5F4EF] text-[#5C635E]">
+              <tr><th scope="col">Doctor</th><th scope="col">Specialty</th><th scope="col">MDCN licence</th><th scope="col">Fee</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody>
+              <!-- BACKEND_LOOP_START: doctors -->
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span><div><strong class="block text-[#123C35]">Dr. Adebayo Ogunleye</strong><span class="block font-normal muted">adebayo-ogunleye@example.com</span></div></div></th>
+                <td>Cardiology</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/48219</span></td>
+                <td><span class="tabular-nums">₦25,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-adebayo-ogunleye" data-modal-toggle="edit-doctor-adebayo-ogunleye" data-record-id="adebayo-ogunleye" data-target-input="#edit-doctor-adebayo-ogunleye-id" aria-haspopup="dialog" aria-label="Edit Dr. Adebayo Ogunleye">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="adebayo-ogunleye" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Adebayo Ogunleye">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">CO</span><div><strong class="block text-[#123C35]">Dr. Chidinma Okafor</strong><span class="block font-normal muted">chidinma-okafor@example.com</span></div></div></th>
+                <td>Pediatrics</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/51034</span></td>
+                <td><span class="tabular-nums">₦15,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-chidinma-okafor" data-modal-toggle="edit-doctor-chidinma-okafor" data-record-id="chidinma-okafor" data-target-input="#edit-doctor-chidinma-okafor-id" aria-haspopup="dialog" aria-label="Edit Dr. Chidinma Okafor">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="chidinma-okafor" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Chidinma Okafor">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">ID</span><div><strong class="block text-[#123C35]">Dr. Ibrahim Danjuma</strong><span class="block font-normal muted">ibrahim-danjuma@example.com</span></div></div></th>
+                <td>Orthopedics</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/39872</span></td>
+                <td><span class="tabular-nums">₦30,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-ibrahim-danjuma" data-modal-toggle="edit-doctor-ibrahim-danjuma" data-record-id="ibrahim-danjuma" data-target-input="#edit-doctor-ibrahim-danjuma-id" aria-haspopup="dialog" aria-label="Edit Dr. Ibrahim Danjuma">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="ibrahim-danjuma" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Ibrahim Danjuma">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">FA</span><div><strong class="block text-[#123C35]">Dr. Funke Adeyemi</strong><span class="block font-normal muted">funke-adeyemi@example.com</span></div></div></th>
+                <td>Dermatology</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/54120</span></td>
+                <td><span class="tabular-nums">₦20,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-funke-adeyemi" data-modal-toggle="edit-doctor-funke-adeyemi" data-record-id="funke-adeyemi" data-target-input="#edit-doctor-funke-adeyemi-id" aria-haspopup="dialog" aria-label="Edit Dr. Funke Adeyemi">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="funke-adeyemi" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Funke Adeyemi">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">EN</span><div><strong class="block text-[#123C35]">Dr. Emeka Nwosu</strong><span class="block font-normal muted">emeka-nwosu@example.com</span></div></div></th>
+                <td>General Medicine</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/46011</span></td>
+                <td><span class="tabular-nums">₦12,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-emeka-nwosu" data-modal-toggle="edit-doctor-emeka-nwosu" data-record-id="emeka-nwosu" data-target-input="#edit-doctor-emeka-nwosu-id" aria-haspopup="dialog" aria-label="Edit Dr. Emeka Nwosu">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="emeka-nwosu" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Emeka Nwosu">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">HB</span><div><strong class="block text-[#123C35]">Dr. Hauwa Bello</strong><span class="block font-normal muted">hauwa-bello@example.com</span></div></div></th>
+                <td>Obstetrics &amp; Gynecology</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/52946</span></td>
+                <td><span class="tabular-nums">₦35,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-hauwa-bello" data-modal-toggle="edit-doctor-hauwa-bello" data-record-id="hauwa-bello" data-target-input="#edit-doctor-hauwa-bello-id" aria-haspopup="dialog" aria-label="Edit Dr. Hauwa Bello">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="hauwa-bello" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Hauwa Bello">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">YA</span><div><strong class="block text-[#123C35]">Dr. Yetunde Akinola</strong><span class="block font-normal muted">yetunde-akinola@example.com</span></div></div></th>
+                <td>Cardiology</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/56314</span></td>
+                <td><span class="tabular-nums">₦25,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-yetunde-akinola" data-modal-toggle="edit-doctor-yetunde-akinola" data-record-id="yetunde-akinola" data-target-input="#edit-doctor-yetunde-akinola-id" aria-haspopup="dialog" aria-label="Edit Dr. Yetunde Akinola">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="yetunde-akinola" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Yetunde Akinola">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">KO</span><div><strong class="block text-[#123C35]">Dr. Kemi Osagie</strong><span class="block font-normal muted">kemi-osagie@example.com</span></div></div></th>
+                <td>General Medicine</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/55871</span></td>
+                <td><span class="tabular-nums">₦15,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Awaiting accreditation</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-kemi-osagie" data-modal-toggle="edit-doctor-kemi-osagie" data-record-id="kemi-osagie" data-target-input="#edit-doctor-kemi-osagie-id" aria-haspopup="dialog" aria-label="Edit Dr. Kemi Osagie">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="kemi-osagie" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Kemi Osagie">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-53"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">YS</span><div><strong class="block text-[#123C35]">Dr. Yusuf Sani</strong><span class="block font-normal muted">yusuf-sani@example.com</span></div></div></th>
+                <td>Orthopedics</td>
+                <td class="whitespace-nowrap"><span class="tabular-nums">MDCN/R/55238</span></td>
+                <td><span class="tabular-nums">₦30,000</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">Blocked</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-doctor-yusuf-sani" data-modal-toggle="edit-doctor-yusuf-sani" data-record-id="yusuf-sani" data-target-input="#edit-doctor-yusuf-sani-id" aria-haspopup="dialog" aria-label="Edit Dr. Yusuf Sani">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="remove-doctor" data-modal-toggle="remove-doctor" data-record-id="yusuf-sani" data-target-input="#remove-doctor-id" aria-haspopup="dialog" aria-label="Remove Dr. Yusuf Sani">Remove</button>
+                  </div>
+                </td>
+              </tr>
+              <!-- BACKEND_LOOP_END -->
+            </tbody>
+          </table>
+        </div>
+        <!-- BACKEND_EMPTY_STATE -->
+        <p class="portal-empty panel p-4 small muted" hidden>No doctors are available.</p>
+      </section>
+    </main>
+  </div>
+  <div id="add-doctor" tabindex="-1" aria-hidden="true" aria-labelledby="add-doctor-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="add-doctor-title" class="display text-3xl text-[#123C35]">Add doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="add-doctor" aria-label="Close add doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="add-doctor-title">
+        <input type="hidden" name="action" value="create_doctor">
+        <div class="field">
+          <label for="add-doctor-name">Doctor name</label>
+          <input class="control" id="add-doctor-name" name="full_name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="add-doctor-email">Email address</label>
+          <input class="control" id="add-doctor-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="add-doctor-specialty">Specialty</label>
+          <select class="control" id="add-doctor-specialty" name="specialty_id" required>
+            <option value="" disabled selected>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="add-doctor-licence">MDCN licence number</label>
+          <input class="control" id="add-doctor-licence" name="mdcn_license_number" type="text" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="add-doctor-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="add-doctor-fee" name="consultation_fee_ngn" type="number" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="add-doctor-status">Account status</label>
+          <select class="control" id="add-doctor-status" name="account_status" required>
+            <option value="awaiting_accreditation" selected>Awaiting accreditation</option>
+            <option value="active">Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="add-doctor">Close</button>
+          <button class="button" type="submit">Add doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- BACKEND_LOOP_START: doctor_edit_modals -->
+  <div id="edit-doctor-adebayo-ogunleye" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-adebayo-ogunleye-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-adebayo-ogunleye-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-adebayo-ogunleye" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Adebayo Ogunleye</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-adebayo-ogunleye-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-adebayo-ogunleye-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-adebayo-ogunleye-name">Doctor name</label>
+          <input class="control" id="edit-doctor-adebayo-ogunleye-name" name="full_name" type="text" value="Dr. Adebayo Ogunleye" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-adebayo-ogunleye-email">Email address</label>
+          <input class="control" id="edit-doctor-adebayo-ogunleye-email" name="email" type="email" value="adebayo-ogunleye@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-adebayo-ogunleye-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-adebayo-ogunleye-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology" selected>Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-adebayo-ogunleye-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-adebayo-ogunleye-licence" name="mdcn_license_number" type="text" value="MDCN/R/48219" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-adebayo-ogunleye-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-adebayo-ogunleye-fee" name="consultation_fee_ngn" type="number" value="25000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-adebayo-ogunleye-status">Account status</label>
+          <select class="control" id="edit-doctor-adebayo-ogunleye-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-adebayo-ogunleye">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-chidinma-okafor" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-chidinma-okafor-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-chidinma-okafor-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-chidinma-okafor" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Chidinma Okafor</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-chidinma-okafor-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-chidinma-okafor-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-chidinma-okafor-name">Doctor name</label>
+          <input class="control" id="edit-doctor-chidinma-okafor-name" name="full_name" type="text" value="Dr. Chidinma Okafor" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-chidinma-okafor-email">Email address</label>
+          <input class="control" id="edit-doctor-chidinma-okafor-email" name="email" type="email" value="chidinma-okafor@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-chidinma-okafor-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-chidinma-okafor-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics" selected>Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-chidinma-okafor-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-chidinma-okafor-licence" name="mdcn_license_number" type="text" value="MDCN/R/51034" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-chidinma-okafor-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-chidinma-okafor-fee" name="consultation_fee_ngn" type="number" value="15000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-chidinma-okafor-status">Account status</label>
+          <select class="control" id="edit-doctor-chidinma-okafor-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-chidinma-okafor">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-ibrahim-danjuma" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-ibrahim-danjuma-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-ibrahim-danjuma-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-ibrahim-danjuma" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Ibrahim Danjuma</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-ibrahim-danjuma-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-ibrahim-danjuma-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-ibrahim-danjuma-name">Doctor name</label>
+          <input class="control" id="edit-doctor-ibrahim-danjuma-name" name="full_name" type="text" value="Dr. Ibrahim Danjuma" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-ibrahim-danjuma-email">Email address</label>
+          <input class="control" id="edit-doctor-ibrahim-danjuma-email" name="email" type="email" value="ibrahim-danjuma@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-ibrahim-danjuma-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-ibrahim-danjuma-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics" selected>Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-ibrahim-danjuma-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-ibrahim-danjuma-licence" name="mdcn_license_number" type="text" value="MDCN/R/39872" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-ibrahim-danjuma-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-ibrahim-danjuma-fee" name="consultation_fee_ngn" type="number" value="30000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-ibrahim-danjuma-status">Account status</label>
+          <select class="control" id="edit-doctor-ibrahim-danjuma-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-ibrahim-danjuma">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-funke-adeyemi" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-funke-adeyemi-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-funke-adeyemi-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-funke-adeyemi" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Funke Adeyemi</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-funke-adeyemi-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-funke-adeyemi-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-funke-adeyemi-name">Doctor name</label>
+          <input class="control" id="edit-doctor-funke-adeyemi-name" name="full_name" type="text" value="Dr. Funke Adeyemi" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-funke-adeyemi-email">Email address</label>
+          <input class="control" id="edit-doctor-funke-adeyemi-email" name="email" type="email" value="funke-adeyemi@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-funke-adeyemi-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-funke-adeyemi-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology" selected>Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-funke-adeyemi-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-funke-adeyemi-licence" name="mdcn_license_number" type="text" value="MDCN/R/54120" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-funke-adeyemi-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-funke-adeyemi-fee" name="consultation_fee_ngn" type="number" value="20000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-funke-adeyemi-status">Account status</label>
+          <select class="control" id="edit-doctor-funke-adeyemi-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-funke-adeyemi">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-emeka-nwosu" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-emeka-nwosu-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-emeka-nwosu-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-emeka-nwosu" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Emeka Nwosu</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-emeka-nwosu-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-emeka-nwosu-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-emeka-nwosu-name">Doctor name</label>
+          <input class="control" id="edit-doctor-emeka-nwosu-name" name="full_name" type="text" value="Dr. Emeka Nwosu" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-emeka-nwosu-email">Email address</label>
+          <input class="control" id="edit-doctor-emeka-nwosu-email" name="email" type="email" value="emeka-nwosu@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-emeka-nwosu-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-emeka-nwosu-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine" selected>General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-emeka-nwosu-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-emeka-nwosu-licence" name="mdcn_license_number" type="text" value="MDCN/R/46011" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-emeka-nwosu-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-emeka-nwosu-fee" name="consultation_fee_ngn" type="number" value="12000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-emeka-nwosu-status">Account status</label>
+          <select class="control" id="edit-doctor-emeka-nwosu-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-emeka-nwosu">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-hauwa-bello" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-hauwa-bello-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-hauwa-bello-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-hauwa-bello" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Hauwa Bello</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-hauwa-bello-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-hauwa-bello-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-hauwa-bello-name">Doctor name</label>
+          <input class="control" id="edit-doctor-hauwa-bello-name" name="full_name" type="text" value="Dr. Hauwa Bello" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-hauwa-bello-email">Email address</label>
+          <input class="control" id="edit-doctor-hauwa-bello-email" name="email" type="email" value="hauwa-bello@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-hauwa-bello-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-hauwa-bello-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology" selected>Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-hauwa-bello-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-hauwa-bello-licence" name="mdcn_license_number" type="text" value="MDCN/R/52946" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-hauwa-bello-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-hauwa-bello-fee" name="consultation_fee_ngn" type="number" value="35000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-hauwa-bello-status">Account status</label>
+          <select class="control" id="edit-doctor-hauwa-bello-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-hauwa-bello">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-yetunde-akinola" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-yetunde-akinola-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-yetunde-akinola-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-yetunde-akinola" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Yetunde Akinola</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-yetunde-akinola-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-yetunde-akinola-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-yetunde-akinola-name">Doctor name</label>
+          <input class="control" id="edit-doctor-yetunde-akinola-name" name="full_name" type="text" value="Dr. Yetunde Akinola" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yetunde-akinola-email">Email address</label>
+          <input class="control" id="edit-doctor-yetunde-akinola-email" name="email" type="email" value="yetunde-akinola@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yetunde-akinola-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-yetunde-akinola-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology" selected>Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yetunde-akinola-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-yetunde-akinola-licence" name="mdcn_license_number" type="text" value="MDCN/R/56314" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yetunde-akinola-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-yetunde-akinola-fee" name="consultation_fee_ngn" type="number" value="25000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yetunde-akinola-status">Account status</label>
+          <select class="control" id="edit-doctor-yetunde-akinola-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active" selected>Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-yetunde-akinola">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-kemi-osagie" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-kemi-osagie-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-kemi-osagie-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-kemi-osagie" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Kemi Osagie</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-kemi-osagie-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-kemi-osagie-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-kemi-osagie-name">Doctor name</label>
+          <input class="control" id="edit-doctor-kemi-osagie-name" name="full_name" type="text" value="Dr. Kemi Osagie" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-kemi-osagie-email">Email address</label>
+          <input class="control" id="edit-doctor-kemi-osagie-email" name="email" type="email" value="kemi-osagie@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-kemi-osagie-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-kemi-osagie-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics">Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine" selected>General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-kemi-osagie-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-kemi-osagie-licence" name="mdcn_license_number" type="text" value="MDCN/R/55871" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-kemi-osagie-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-kemi-osagie-fee" name="consultation_fee_ngn" type="number" value="15000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-kemi-osagie-status">Account status</label>
+          <select class="control" id="edit-doctor-kemi-osagie-status" name="account_status" required>
+            <option value="awaiting_accreditation" selected>Awaiting accreditation</option>
+            <option value="active">Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-kemi-osagie">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-doctor-yusuf-sani" tabindex="-1" aria-hidden="true" aria-labelledby="edit-doctor-yusuf-sani-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-doctor-yusuf-sani-title" class="display text-3xl text-[#123C35]">Edit doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-doctor-yusuf-sani" aria-label="Close edit doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dr. Yusuf Sani</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-doctor-yusuf-sani-title">
+        <input type="hidden" name="action" value="update_doctor">
+        <input type="hidden" id="edit-doctor-yusuf-sani-id" name="doctor_id">
+        <div class="field">
+          <label for="edit-doctor-yusuf-sani-name">Doctor name</label>
+          <input class="control" id="edit-doctor-yusuf-sani-name" name="full_name" type="text" value="Dr. Yusuf Sani" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yusuf-sani-email">Email address</label>
+          <input class="control" id="edit-doctor-yusuf-sani-email" name="email" type="email" value="yusuf-sani@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yusuf-sani-specialty">Specialty</label>
+          <select class="control" id="edit-doctor-yusuf-sani-specialty" name="specialty_id" required>
+            <option value="" disabled>Select a specialty</option>
+            <option value="cardiology">Cardiology</option>
+            <option value="pediatrics">Pediatrics</option>
+            <option value="orthopedics" selected>Orthopedics</option>
+            <option value="dermatology">Dermatology</option>
+            <option value="general-medicine">General Medicine</option>
+            <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yusuf-sani-licence">MDCN licence number</label>
+          <input class="control" id="edit-doctor-yusuf-sani-licence" name="mdcn_license_number" type="text" value="MDCN/R/55238" placeholder="MDCN/R/48219" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yusuf-sani-fee">Consultation fee (₦)</label>
+          <input class="control tabular-nums" id="edit-doctor-yusuf-sani-fee" name="consultation_fee_ngn" type="number" value="30000" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-doctor-yusuf-sani-status">Account status</label>
+          <select class="control" id="edit-doctor-yusuf-sani-status" name="account_status" required>
+            <option value="awaiting_accreditation">Awaiting accreditation</option>
+            <option value="active">Active</option>
+            <option value="profile_incomplete">Profile incomplete</option>
+            <option value="blocked" selected>Blocked</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-doctor-yusuf-sani">Close</button>
+          <button class="button" type="submit">Save doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- BACKEND_LOOP_END -->
+  <div id="remove-doctor" tabindex="-1" aria-hidden="true" aria-labelledby="remove-doctor-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="remove-doctor-title" class="display text-3xl text-[#123C35]">Remove doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="remove-doctor" aria-label="Close remove doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Review the selected doctor before removing the record from the directory.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="remove-doctor-title">
+        <input type="hidden" name="action" value="remove_doctor">
+        <div class="field">
+          <label for="remove-doctor-id">Doctor record ID</label>
+          <input class="control" id="remove-doctor-id" name="doctor_id" type="text" readonly>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="remove-doctor">Close</button>
+          <button class="button border-[#9C3F2C]! bg-[#9C3F2C]! hover:bg-[#803424]!" type="submit">Remove doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

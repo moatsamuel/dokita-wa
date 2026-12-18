@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View patient account details and review suspension and activation controls.">
+  <title>Manage patients | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/patient.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Shared portal sidebar and top bar for backend templating. -->
+  <aside id="admin-desktop-navigation" aria-labelledby="admin-desktop-navigation-title" class="portal-desktop-sidebar fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+      </div>
+      <h2 id="admin-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="doctors.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="specialties.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="patients.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <aside id="admin-navigation" tabindex="-1" aria-hidden="true" aria-labelledby="admin-navigation-title" class="portal-drawer fixed inset-y-0 left-0 z-50 w-64! -translate-x-full transition-transform lg:hidden overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+        <button class="icon-button" type="button" data-drawer-hide="admin-navigation" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 id="admin-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="doctors.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="specialties.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="patients.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <div class="min-h-screen lg:pl-64">
+    <header class="relative z-30 border-b border-[#E5E2DC] bg-white">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[82rem] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:px-10">
+        <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="admin-navigation" data-drawer-toggle="admin-navigation" data-drawer-placement="left" aria-controls="admin-navigation" aria-label="Open administrator navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Administrator portal</span>
+        <div class="ml-auto">
+          <button id="admin-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="admin-account-menu" data-dropdown-placement="bottom-end" aria-controls="admin-account-menu">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
+            <span class="text-xs font-bold sm:text-sm">Amaka Okonkwo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="admin-account-menu" class="portal-account-menu panel hidden z-40 min-w-40 p-1 shadow-sm" aria-labelledby="admin-account-button">
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="../auth/login.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6m-1-8h11m-4-4 4 4-4 4"/></svg> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="portal-main">
+      <header class="mb-7 sm:mb-9">
+        <h1 class="display portal-title">Patients</h1>
+        <p class="mt-3 max-w-2xl muted">Review patient account details and manage access.</p>
+      </header>
+      <section aria-label="Patient directory">
+        <div class="panel relative overflow-x-auto">
+          <table class="portal-table w-full min-w-[53rem] text-left text-sm">
+            <caption class="sr-only">Patient records</caption>
+            <thead class="bg-[#F5F4EF] text-[#5C635E]">
+              <tr><th scope="col">Patient</th><th scope="col">Phone and email</th><th scope="col">Registered</th><th scope="col">Appointments</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody>
+              <!-- BACKEND_LOOP_START: patients -->
+              <tr>
+                <th scope="row" class="min-w-40"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">TB</span><div><strong class="block text-[#123C35]">Tunde Bakare</strong></div></div></th>
+                <td class="min-w-50"><span class="block tabular-nums">+234 803 412 8890</span><span class="block muted">tunde.bakare@example.com</span></td>
+                <td class="whitespace-nowrap"><time class="tabular-nums" datetime="2026-06-16">16 Jun 2026</time></td>
+                <td class="tabular-nums">5</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap gap-x-3 gap-y-2 whitespace-nowrap">
+                    <button class="text-link" type="button" data-drawer-target="patient-tunde-bakare" data-drawer-show="patient-tunde-bakare" data-drawer-placement="right" aria-controls="patient-tunde-bakare" aria-label="View details for Tunde Bakare">View Details</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="suspend-patient" data-modal-toggle="suspend-patient" data-record-id="tunde-bakare" data-target-input="#suspend-patient-id" aria-haspopup="dialog" aria-label="Suspend Tunde Bakare">Suspend</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-40"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">ZA</span><div><strong class="block text-[#123C35]">Zainab Abdullahi</strong></div></div></th>
+                <td class="min-w-50"><span class="block tabular-nums">+234 809 772 3104</span><span class="block muted">zainab.a@example.com</span></td>
+                <td class="whitespace-nowrap"><time class="tabular-nums" datetime="2026-07-03">3 Jul 2026</time></td>
+                <td class="tabular-nums">4</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap gap-x-3 gap-y-2 whitespace-nowrap">
+                    <button class="text-link" type="button" data-drawer-target="patient-zainab-abdullahi" data-drawer-show="patient-zainab-abdullahi" data-drawer-placement="right" aria-controls="patient-zainab-abdullahi" aria-label="View details for Zainab Abdullahi">View Details</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="suspend-patient" data-modal-toggle="suspend-patient" data-record-id="zainab-abdullahi" data-target-input="#suspend-patient-id" aria-haspopup="dialog" aria-label="Suspend Zainab Abdullahi">Suspend</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-40"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">NE</span><div><strong class="block text-[#123C35]">Ngozi Eze</strong></div></div></th>
+                <td class="min-w-50"><span class="block tabular-nums">+234 814 309 6612</span><span class="block muted">ngozi.eze@example.com</span></td>
+                <td class="whitespace-nowrap"><time class="tabular-nums" datetime="2026-08-18">18 Aug 2026</time></td>
+                <td class="tabular-nums">3</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap gap-x-3 gap-y-2 whitespace-nowrap">
+                    <button class="text-link" type="button" data-drawer-target="patient-ngozi-eze" data-drawer-show="patient-ngozi-eze" data-drawer-placement="right" aria-controls="patient-ngozi-eze" aria-label="View details for Ngozi Eze">View Details</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="suspend-patient" data-modal-toggle="suspend-patient" data-record-id="ngozi-eze" data-target-input="#suspend-patient-id" aria-haspopup="dialog" aria-label="Suspend Ngozi Eze">Suspend</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-40"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">BA</span><div><strong class="block text-[#123C35]">Babatunde Adesina</strong></div></div></th>
+                <td class="min-w-50"><span class="block tabular-nums">+234 706 118 4520</span><span class="block muted">b.adesina@example.com</span></td>
+                <td class="whitespace-nowrap"><time class="tabular-nums" datetime="2026-09-22">22 Sep 2026</time></td>
+                <td class="tabular-nums">4</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap gap-x-3 gap-y-2 whitespace-nowrap">
+                    <button class="text-link" type="button" data-drawer-target="patient-babatunde-adesina" data-drawer-show="patient-babatunde-adesina" data-drawer-placement="right" aria-controls="patient-babatunde-adesina" aria-label="View details for Babatunde Adesina">View Details</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="suspend-patient" data-modal-toggle="suspend-patient" data-record-id="babatunde-adesina" data-target-input="#suspend-patient-id" aria-haspopup="dialog" aria-label="Suspend Babatunde Adesina">Suspend</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-40"><div class="flex items-center gap-2.5"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">KA</span><div><strong class="block text-[#123C35]">Kehinde Afolayan</strong></div></div></th>
+                <td class="min-w-50"><span class="block tabular-nums">+234 909 317 4068</span><span class="block muted">k.afolayan@example.com</span></td>
+                <td class="whitespace-nowrap"><time class="tabular-nums" datetime="2026-10-07">7 Oct 2026</time></td>
+                <td class="tabular-nums">2</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">Suspended</span></td>
+                <td>
+                  <div class="flex flex-wrap gap-x-3 gap-y-2 whitespace-nowrap">
+                    <button class="text-link" type="button" data-drawer-target="patient-kehinde-afolayan" data-drawer-show="patient-kehinde-afolayan" data-drawer-placement="right" aria-controls="patient-kehinde-afolayan" aria-label="View details for Kehinde Afolayan">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="activate-patient" data-modal-toggle="activate-patient" data-record-id="kehinde-afolayan" data-target-input="#activate-patient-id" aria-haspopup="dialog" aria-label="Activate Kehinde Afolayan">Activate</button>
+                  </div>
+                </td>
+              </tr>
+              <!-- BACKEND_LOOP_END -->
+            </tbody>
+          </table>
+        </div>
+        <!-- BACKEND_EMPTY_STATE -->
+        <p class="portal-empty panel p-4 small muted" hidden>No patient records are available.</p>
+      </section>
+    </main>
+  </div>
+  <!-- BACKEND_LOOP_START: patient_detail_drawers -->
+  <aside id="patient-tunde-bakare" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="patient-tunde-bakare-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">Patient details</p><h2 id="patient-tunde-bakare-title" class="display mt-1 text-3xl text-[#123C35]">Tunde Bakare</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="patient-tunde-bakare" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Email</dt><dd class="small font-semibold wrap-anywhere">tunde.bakare@example.com</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Phone</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">+234 803 412 8890</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Registered</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-06-16">16 Jun 2026</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Appointments</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">5</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="patient-zainab-abdullahi" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="patient-zainab-abdullahi-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">Patient details</p><h2 id="patient-zainab-abdullahi-title" class="display mt-1 text-3xl text-[#123C35]">Zainab Abdullahi</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="patient-zainab-abdullahi" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Email</dt><dd class="small font-semibold wrap-anywhere">zainab.a@example.com</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Phone</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">+234 809 772 3104</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Registered</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-07-03">3 Jul 2026</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Appointments</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">4</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="patient-ngozi-eze" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="patient-ngozi-eze-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">Patient details</p><h2 id="patient-ngozi-eze-title" class="display mt-1 text-3xl text-[#123C35]">Ngozi Eze</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="patient-ngozi-eze" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Email</dt><dd class="small font-semibold wrap-anywhere">ngozi.eze@example.com</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Phone</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">+234 814 309 6612</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Registered</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-08-18">18 Aug 2026</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Appointments</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">3</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="patient-babatunde-adesina" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="patient-babatunde-adesina-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">Patient details</p><h2 id="patient-babatunde-adesina-title" class="display mt-1 text-3xl text-[#123C35]">Babatunde Adesina</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="patient-babatunde-adesina" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Email</dt><dd class="small font-semibold wrap-anywhere">b.adesina@example.com</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Phone</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">+234 706 118 4520</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Registered</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-09-22">22 Sep 2026</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Appointments</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">4</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="patient-kehinde-afolayan" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="patient-kehinde-afolayan-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">Patient details</p><h2 id="patient-kehinde-afolayan-title" class="display mt-1 text-3xl text-[#123C35]">Kehinde Afolayan</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="patient-kehinde-afolayan" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">Suspended</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Email</dt><dd class="small font-semibold wrap-anywhere">k.afolayan@example.com</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Phone</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">+234 909 317 4068</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Registered</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-10-07">7 Oct 2026</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Appointments</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">2</span></dd></div>
+    </dl>
+  </aside>
+  <!-- BACKEND_LOOP_END -->
+  <div id="suspend-patient" tabindex="-1" aria-hidden="true" aria-labelledby="suspend-patient-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="suspend-patient-title" class="display text-3xl text-[#123C35]">Suspend patient</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="suspend-patient" aria-label="Close suspend patient"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Suspension restricts account access until an administrator activates the account again.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="suspend-patient-title">
+        <input type="hidden" name="action" value="suspend_patient">
+        <div class="field">
+          <label for="suspend-patient-id">Patient record ID</label>
+          <input class="control" id="suspend-patient-id" name="patient_id" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="suspension-reason">Reason for suspension</label>
+          <textarea class="control" id="suspension-reason" name="reason" rows="3" maxlength="800" required></textarea>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="suspend-patient">Close</button>
+          <button class="button border-[#9C3F2C]! bg-[#9C3F2C]! hover:bg-[#803424]!" type="submit">Suspend patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="activate-patient" tabindex="-1" aria-hidden="true" aria-labelledby="activate-patient-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="activate-patient-title" class="display text-3xl text-[#123C35]">Activate patient</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="activate-patient" aria-label="Close activate patient"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Activation restores access for the selected patient account.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="activate-patient-title">
+        <input type="hidden" name="action" value="activate_patient">
+        <div class="field">
+          <label for="activate-patient-id">Patient record ID</label>
+          <input class="control" id="activate-patient-id" name="patient_id" type="text" readonly>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="activate-patient">Close</button>
+          <button class="button" type="submit">Activate patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

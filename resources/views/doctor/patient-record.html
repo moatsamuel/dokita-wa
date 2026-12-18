@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View sample patient information and documents, and preview issuing prescriptions.">
+  <title>Patient record | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/patient.css">
+  <style>
+    .doctor-record { display: none; }
+    .doctor-record:target, .doctor-records:not(:has(.doctor-record:target)) .default-record { display: block; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Shared portal sidebar and top bar for backend templating. -->
+  <aside id="doctor-desktop-navigation" aria-labelledby="doctor-desktop-navigation-title" class="portal-desktop-sidebar fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+      </div>
+      <h2 id="doctor-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Doctor portal</h2>
+      <nav class="grid gap-1" aria-label="Doctor portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="patient-record.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patient records</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="profile.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> My profile</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <aside id="doctor-navigation" tabindex="-1" aria-hidden="true" aria-labelledby="doctor-navigation-title" class="portal-drawer fixed inset-y-0 left-0 z-50 w-64! -translate-x-full transition-transform lg:hidden overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+        <button class="icon-button" type="button" data-drawer-hide="doctor-navigation" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 id="doctor-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Doctor portal</h2>
+      <nav class="grid gap-1" aria-label="Doctor portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="patient-record.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patient records</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="profile.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> My profile</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <div class="min-h-screen lg:pl-64">
+    <header class="relative z-30 border-b border-[#E5E2DC] bg-white">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[82rem] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:px-10">
+        <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="doctor-navigation" data-drawer-toggle="doctor-navigation" data-drawer-placement="left" aria-controls="doctor-navigation" aria-label="Open doctor navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Doctor portal</span>
+        <div class="ml-auto flex min-w-0 items-center justify-end gap-2 sm:gap-4">
+          <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Available</span>
+          <button id="doctor-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="doctor-account-menu" data-dropdown-placement="bottom-end" aria-controls="doctor-account-menu">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
+            <span class="text-xs font-bold sm:text-sm">Dr. Adebayo Ogunleye</span><span class="portal-desktop-context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div id="doctor-account-menu" class="portal-account-menu panel hidden z-40 min-w-40 p-1 shadow-sm" aria-labelledby="doctor-account-button">
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="profile.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Profile</a>
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="../auth/login.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6m-1-8h11m-4-4 4 4-4 4"/></svg> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="portal-main">
+      <a class="mb-4 inline-block text-link small" href="appointments.html">Back to appointments</a>
+      <div class="doctor-records">
+        <!-- BACKEND_LOOP_START: patient_records -->
+        <article id="tunde-bakare" class="doctor-record default-record scroll-mt-5" aria-labelledby="tunde-bakare-name">
+          <header class="mb-5 panel p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xl font-bold text-[#123C35]" aria-hidden="true">TB</span>
+              <div>
+                <p class="small font-semibold muted">Patient record</p>
+                <h1 id="tunde-bakare-name" class="display portal-title">Tunde Bakare</h1>
+              </div>
+            </div>
+            <dl class="mt-5 grid gap-4 border-t border-[#E5E2DC] pt-4 sm:grid-cols-2 xl:grid-cols-4">
+              <!-- BACKEND_LOOP_START: patient_details -->
+              <div><dt class="small muted">Date of birth</dt><dd class="mt-1 small font-semibold"><time class="tabular-nums" datetime="1987-05-19">19 May 1987</time><span class="block small muted tabular-nums">39 years old</span></dd></div>
+              <div><dt class="small muted">Blood group</dt><dd class="mt-1 small font-semibold">O+</dd></div>
+              <div><dt class="small muted">Phone</dt><dd class="mt-1 small font-semibold"><span class="tabular-nums">+234 803 412 8890</span></dd></div>
+              <div><dt class="small muted">Allergies</dt><dd class="mt-1 small font-semibold">No known allergies are recorded in this sample chart.</dd></div>
+              <!-- BACKEND_LOOP_END -->
+            </dl>
+          </header>
+          <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
+            <div class="grid min-w-0 gap-6">
+            <section aria-labelledby="tunde-bakare-patient-documents">
+              <h2 id="tunde-bakare-patient-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Patient uploaded documents</h2>
+              <ul class="panel list-none divide-y divide-[#E5E2DC] p-0">
+                <!-- BACKEND_LOOP_START: patient_documents -->
+                <li class="flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#E6EFEA] text-[#123C35]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg></span>
+                    <div class="min-w-0">
+                      <p class="small font-bold text-[#123C35]">November lab report</p>
+                      <p class="small muted">Lab Result · <time class="tabular-nums" datetime="2026-12-02">2 Dec 2026</time></p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">PDF</span>
+                    <button class="text-link small" type="button" data-modal-target="november-lab-report" data-modal-toggle="november-lab-report" aria-haspopup="dialog" aria-label="View november lab report">View</button>
+                    <a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjUwID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChOb3ZlbWJlciBsYWIgcmVwb3J0KSBUaiAvRjEgMTEgVGYgMCAtMjggVGQgKGRva2l0YSB3YSAtIHNhbXBsZSBkb2N1bWVudCBmb3IgVHVuZGUgQmFrYXJlKSBUaiAwIC0yMiBUZCAoU2FtcGxlIGxhYiByZXBvcnQgYXR0YWNobWVudCBmb3IgdGhlIGZvbGxvdy11cCBib29rZWQgZm9yIDcgRGVjZW1iZXIgMjAyNi4gVGhpcyBzYW1wbGUgY29udGFpbnMgbm8gY2xpbmljYWwgcmVzdWx0cy4pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDAzMTEgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MTIKJSVFT0YK" download="november-lab-report.pdf" aria-label="Download november lab report">Download</a>
+                  </div>
+                </li>
+                <li class="flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#E6EFEA] text-[#123C35]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg></span>
+                    <div class="min-w-0">
+                      <p class="small font-bold text-[#123C35]">Cardiology referral</p>
+                      <p class="small muted">Referral · <time class="tabular-nums" datetime="2026-11-28">28 Nov 2026</time></p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">PDF</span>
+                    <button class="text-link small" type="button" data-modal-target="cardiology-referral" data-modal-toggle="cardiology-referral" aria-haspopup="dialog" aria-label="View cardiology referral">View</button>
+                    <a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjQ1ID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChDYXJkaW9sb2d5IHJlZmVycmFsKSBUaiAvRjEgMTEgVGYgMCAtMjggVGQgKGRva2l0YSB3YSAtIHNhbXBsZSBkb2N1bWVudCBmb3IgVHVuZGUgQmFrYXJlKSBUaiAwIC0yMiBUZCAoU2FtcGxlIGNsaW5pYyByZWZlcnJhbCBmb3IgdGhlIGJvb2tlZCBjYXJkaW9sb2d5IGNvbnN1bHRhdGlvbi4gVGhpcyBhdHRhY2htZW50IGlsbHVzdHJhdGVzIHRoZSByZWZlcnJhbCBmb3JtYXQuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNjA3CiUlRU9GCg==" download="cardiology-referral.pdf" aria-label="Download cardiology referral">Download</a>
+                  </div>
+                </li>
+                <!-- BACKEND_LOOP_END -->
+              </ul>
+              <!-- BACKEND_EMPTY_STATE -->
+              <p class="portal-empty panel p-4 small muted" hidden>No documents have been uploaded.</p>
+            </section>
+            <section aria-labelledby="tunde-bakare-issued-documents">
+              <h2 id="tunde-bakare-issued-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Issued prescriptions and documents</h2>
+              <ul class="panel list-none divide-y divide-[#E5E2DC] p-0">
+                <!-- BACKEND_LOOP_START: issued_documents -->
+                <li class="flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#E6EFEA] text-[#123C35]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg></span>
+                    <div class="min-w-0">
+                      <p class="small font-bold text-[#123C35]">Prescription record</p>
+                      <p class="small muted">Prescription · <time class="tabular-nums" datetime="2026-11-26">26 Nov 2026</time></p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">PDF</span>
+                    <button class="text-link small" type="button" data-modal-target="prescription-record" data-modal-toggle="prescription-record" aria-haspopup="dialog" aria-label="View prescription record">View</button>
+                    <a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjI5ID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChQcmVzY3JpcHRpb24gcmVjb3JkKSBUaiAvRjEgMTEgVGYgMCAtMjggVGQgKGRva2l0YSB3YSAtIHNhbXBsZSBkb2N1bWVudCBmb3IgVHVuZGUgQmFrYXJlKSBUaiAwIC0yMiBUZCAoU2FtcGxlIHByZXNjcmlwdGlvbiByZWNvcmQgZm9yIGFwcG9pbnRtZW50IE1SRC1ORy0yMDI2LTA4MjIuIE5vIG1lZGljYXRpb24gb3IgZG9zYWdlIGlzIGxpc3RlZC4pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDAzMTEgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo1OTEKJSVFT0YK" download="prescription-record.pdf" aria-label="Download prescription record">Download</a>
+                  </div>
+                </li>
+                <li class="flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div class="flex min-w-0 items-center gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#E6EFEA] text-[#123C35]"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg></span>
+                    <div class="min-w-0">
+                      <p class="small font-bold text-[#123C35]">Cardiology visit summary</p>
+                      <p class="small muted">Visit Summary · <time class="tabular-nums" datetime="2026-11-26">26 Nov 2026</time></p>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">PDF</span>
+                    <button class="text-link small" type="button" data-modal-target="cardiology-visit-summary" data-modal-toggle="cardiology-visit-summary" aria-haspopup="dialog" aria-label="View cardiology visit summary">View</button>
+                    <a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjI0ID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChDYXJkaW9sb2d5IHZpc2l0IHN1bW1hcnkpIFRqIC9GMSAxMSBUZiAwIC0yOCBUZCAoZG9raXRhIHdhIC0gc2FtcGxlIGRvY3VtZW50IGZvciBUdW5kZSBCYWthcmUpIFRqIDAgLTIyIFRkIChTYW1wbGUgdmlzaXQgc3VtbWFyeSBmb3IgYXBwb2ludG1lbnQgTVJELU5HLTIwMjYtMDgyMi4gTm8gcHJpdmF0ZSBub3RlcyBhcmUgaW5jbHVkZWQuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNTg2CiUlRU9GCg==" download="cardiology-visit-summary.pdf" aria-label="Download cardiology visit summary">Download</a>
+                  </div>
+                </li>
+                <!-- BACKEND_LOOP_END -->
+              </ul>
+              <!-- BACKEND_EMPTY_STATE -->
+              <p class="portal-empty panel p-4 small muted" hidden>No prescriptions or documents have been issued.</p>
+            </section>
+            </div>
+          <section class="panel p-5 sm:p-6" aria-labelledby="tunde-bakare-upload">
+            <h2 id="tunde-bakare-upload" class="display text-3xl text-[#123C35] sm:text-4xl">Issue a medical document</h2>
+            <form class="mt-4 grid gap-4" action="#" method="POST" enctype="multipart/form-data" aria-labelledby="tunde-bakare-upload">
+              <input type="hidden" name="patient_id" value="tunde-bakare">
+              <div class="field">
+                <label for="tunde-bakare-type">Document type</label>
+                <select id="tunde-bakare-type" name="document_type" class="control" required>
+                  <option value="" selected disabled>Select a type</option>
+                  <option value="prescription">Prescription</option>
+                  <option value="lab_order">Lab Order</option>
+                  <option value="visit_summary">Visit Summary</option>
+                  <option value="medical_certificate">Medical Certificate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tunde-bakare-document-title">Title</label>
+                <input id="tunde-bakare-document-title" name="document_title" type="text" class="control" placeholder="For example, cardiology visit summary" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="tunde-bakare-notes">Instructions or notes (optional)</label>
+                <textarea id="tunde-bakare-notes" name="instructions" class="control" rows="4" maxlength="2000"></textarea>
+              </div>
+              <div class="field">
+                <label for="tunde-bakare-file">Medical document</label>
+                <label for="tunde-bakare-file" class="flex min-h-25 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#9BB4A8] bg-[#F5F8F5] px-3 py-3 text-center text-[#123C35] hover:bg-[#E6EFEA] has-[:focus-visible]:outline-2">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> <span id="tunde-bakare-filename" class="max-w-full wrap-anywhere">Choose a file</span>
+                  <span id="tunde-bakare-file-types" class="small muted">PDF, JPG, or PNG</span>
+                  <input id="tunde-bakare-file" name="document_file" class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="tunde-bakare-file-types" data-filename-target="#tunde-bakare-filename" required>
+                </label>
+              </div>
+              <button class="button w-fit" type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> Upload document</button>
+              <p class="small muted">The preview displays the selected filename. Uploads require the backend.</p>
+            </form>
+          </section>
+          </div>
+        </article>
+        <article id="zainab-abdullahi" class="doctor-record scroll-mt-5" aria-labelledby="zainab-abdullahi-name">
+          <header class="mb-5 panel p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xl font-bold text-[#123C35]" aria-hidden="true">ZA</span>
+              <div>
+                <p class="small font-semibold muted">Patient record</p>
+                <h1 id="zainab-abdullahi-name" class="display portal-title">Zainab Abdullahi</h1>
+              </div>
+            </div>
+            <dl class="mt-5 grid gap-4 border-t border-[#E5E2DC] pt-4 sm:grid-cols-2 xl:grid-cols-4">
+              <!-- BACKEND_LOOP_START: patient_details -->
+              <div><dt class="small muted">Date of birth</dt><dd class="mt-1 small font-semibold"><time class="tabular-nums" datetime="1992-02-12">12 February 1992</time><span class="block small muted tabular-nums">34 years old</span></dd></div>
+              <div><dt class="small muted">Blood group</dt><dd class="mt-1 small font-semibold">A+</dd></div>
+              <div><dt class="small muted">Phone</dt><dd class="mt-1 small font-semibold"><span class="tabular-nums">+234 809 772 3104</span></dd></div>
+              <div><dt class="small muted">Allergies</dt><dd class="mt-1 small font-semibold">Allergy information has not been recorded.</dd></div>
+              <!-- BACKEND_LOOP_END -->
+            </dl>
+          </header>
+          <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
+            <div class="grid min-w-0 gap-6">
+            <section aria-labelledby="zainab-abdullahi-patient-documents">
+              <h2 id="zainab-abdullahi-patient-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Patient uploaded documents</h2>
+              <p class="panel p-4 small muted">No documents have been uploaded.</p>
+            </section>
+            <section aria-labelledby="zainab-abdullahi-issued-documents">
+              <h2 id="zainab-abdullahi-issued-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Issued prescriptions and documents</h2>
+              <p class="panel p-4 small muted">No prescriptions or documents have been issued.</p>
+            </section>
+            </div>
+          <section class="panel p-5 sm:p-6" aria-labelledby="zainab-abdullahi-upload">
+            <h2 id="zainab-abdullahi-upload" class="display text-3xl text-[#123C35] sm:text-4xl">Issue a medical document</h2>
+            <form class="mt-4 grid gap-4" action="#" method="POST" enctype="multipart/form-data" aria-labelledby="zainab-abdullahi-upload">
+              <input type="hidden" name="patient_id" value="zainab-abdullahi">
+              <div class="field">
+                <label for="zainab-abdullahi-type">Document type</label>
+                <select id="zainab-abdullahi-type" name="document_type" class="control" required>
+                  <option value="" selected disabled>Select a type</option>
+                  <option value="prescription">Prescription</option>
+                  <option value="lab_order">Lab Order</option>
+                  <option value="visit_summary">Visit Summary</option>
+                  <option value="medical_certificate">Medical Certificate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="zainab-abdullahi-document-title">Title</label>
+                <input id="zainab-abdullahi-document-title" name="document_title" type="text" class="control" placeholder="For example, cardiology visit summary" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="zainab-abdullahi-notes">Instructions or notes (optional)</label>
+                <textarea id="zainab-abdullahi-notes" name="instructions" class="control" rows="4" maxlength="2000"></textarea>
+              </div>
+              <div class="field">
+                <label for="zainab-abdullahi-file">Medical document</label>
+                <label for="zainab-abdullahi-file" class="flex min-h-25 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#9BB4A8] bg-[#F5F8F5] px-3 py-3 text-center text-[#123C35] hover:bg-[#E6EFEA] has-[:focus-visible]:outline-2">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> <span id="zainab-abdullahi-filename" class="max-w-full wrap-anywhere">Choose a file</span>
+                  <span id="zainab-abdullahi-file-types" class="small muted">PDF, JPG, or PNG</span>
+                  <input id="zainab-abdullahi-file" name="document_file" class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="zainab-abdullahi-file-types" data-filename-target="#zainab-abdullahi-filename" required>
+                </label>
+              </div>
+              <button class="button w-fit" type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> Upload document</button>
+              <p class="small muted">The preview displays the selected filename. Uploads require the backend.</p>
+            </form>
+          </section>
+          </div>
+        </article>
+        <article id="ngozi-eze" class="doctor-record scroll-mt-5" aria-labelledby="ngozi-eze-name">
+          <header class="mb-5 panel p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xl font-bold text-[#123C35]" aria-hidden="true">NE</span>
+              <div>
+                <p class="small font-semibold muted">Patient record</p>
+                <h1 id="ngozi-eze-name" class="display portal-title">Ngozi Eze</h1>
+              </div>
+            </div>
+            <dl class="mt-5 grid gap-4 border-t border-[#E5E2DC] pt-4 sm:grid-cols-2 xl:grid-cols-4">
+              <!-- BACKEND_LOOP_START: patient_details -->
+              <div><dt class="small muted">Date of birth</dt><dd class="mt-1 small font-semibold"><time class="tabular-nums" datetime="1989-09-25">25 September 1989</time><span class="block small muted tabular-nums">37 years old</span></dd></div>
+              <div><dt class="small muted">Blood group</dt><dd class="mt-1 small font-semibold">B+</dd></div>
+              <div><dt class="small muted">Phone</dt><dd class="mt-1 small font-semibold"><span class="tabular-nums">+234 814 309 6612</span></dd></div>
+              <div><dt class="small muted">Allergies</dt><dd class="mt-1 small font-semibold">Allergy information has not been recorded.</dd></div>
+              <!-- BACKEND_LOOP_END -->
+            </dl>
+          </header>
+          <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
+            <div class="grid min-w-0 gap-6">
+            <section aria-labelledby="ngozi-eze-patient-documents">
+              <h2 id="ngozi-eze-patient-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Patient uploaded documents</h2>
+              <p class="panel p-4 small muted">No documents have been uploaded.</p>
+            </section>
+            <section aria-labelledby="ngozi-eze-issued-documents">
+              <h2 id="ngozi-eze-issued-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Issued prescriptions and documents</h2>
+              <p class="panel p-4 small muted">No prescriptions or documents have been issued.</p>
+            </section>
+            </div>
+          <section class="panel p-5 sm:p-6" aria-labelledby="ngozi-eze-upload">
+            <h2 id="ngozi-eze-upload" class="display text-3xl text-[#123C35] sm:text-4xl">Issue a medical document</h2>
+            <form class="mt-4 grid gap-4" action="#" method="POST" enctype="multipart/form-data" aria-labelledby="ngozi-eze-upload">
+              <input type="hidden" name="patient_id" value="ngozi-eze">
+              <div class="field">
+                <label for="ngozi-eze-type">Document type</label>
+                <select id="ngozi-eze-type" name="document_type" class="control" required>
+                  <option value="" selected disabled>Select a type</option>
+                  <option value="prescription">Prescription</option>
+                  <option value="lab_order">Lab Order</option>
+                  <option value="visit_summary">Visit Summary</option>
+                  <option value="medical_certificate">Medical Certificate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ngozi-eze-document-title">Title</label>
+                <input id="ngozi-eze-document-title" name="document_title" type="text" class="control" placeholder="For example, cardiology visit summary" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="ngozi-eze-notes">Instructions or notes (optional)</label>
+                <textarea id="ngozi-eze-notes" name="instructions" class="control" rows="4" maxlength="2000"></textarea>
+              </div>
+              <div class="field">
+                <label for="ngozi-eze-file">Medical document</label>
+                <label for="ngozi-eze-file" class="flex min-h-25 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#9BB4A8] bg-[#F5F8F5] px-3 py-3 text-center text-[#123C35] hover:bg-[#E6EFEA] has-[:focus-visible]:outline-2">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> <span id="ngozi-eze-filename" class="max-w-full wrap-anywhere">Choose a file</span>
+                  <span id="ngozi-eze-file-types" class="small muted">PDF, JPG, or PNG</span>
+                  <input id="ngozi-eze-file" name="document_file" class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="ngozi-eze-file-types" data-filename-target="#ngozi-eze-filename" required>
+                </label>
+              </div>
+              <button class="button w-fit" type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> Upload document</button>
+              <p class="small muted">The preview displays the selected filename. Uploads require the backend.</p>
+            </form>
+          </section>
+          </div>
+        </article>
+        <article id="babatunde-adesina" class="doctor-record scroll-mt-5" aria-labelledby="babatunde-adesina-name">
+          <header class="mb-5 panel p-5 sm:p-7">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xl font-bold text-[#123C35]" aria-hidden="true">BA</span>
+              <div>
+                <p class="small font-semibold muted">Patient record</p>
+                <h1 id="babatunde-adesina-name" class="display portal-title">Babatunde Adesina</h1>
+              </div>
+            </div>
+            <dl class="mt-5 grid gap-4 border-t border-[#E5E2DC] pt-4 sm:grid-cols-2 xl:grid-cols-4">
+              <!-- BACKEND_LOOP_START: patient_details -->
+              <div><dt class="small muted">Date of birth</dt><dd class="mt-1 small font-semibold"><time class="tabular-nums" datetime="1985-07-06">6 July 1985</time><span class="block small muted tabular-nums">41 years old</span></dd></div>
+              <div><dt class="small muted">Blood group</dt><dd class="mt-1 small font-semibold">O-</dd></div>
+              <div><dt class="small muted">Phone</dt><dd class="mt-1 small font-semibold"><span class="tabular-nums">+234 706 118 4520</span></dd></div>
+              <div><dt class="small muted">Allergies</dt><dd class="mt-1 small font-semibold">Allergy information has not been recorded.</dd></div>
+              <!-- BACKEND_LOOP_END -->
+            </dl>
+          </header>
+          <div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)]">
+            <div class="grid min-w-0 gap-6">
+            <section aria-labelledby="babatunde-adesina-patient-documents">
+              <h2 id="babatunde-adesina-patient-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Patient uploaded documents</h2>
+              <p class="panel p-4 small muted">No documents have been uploaded.</p>
+            </section>
+            <section aria-labelledby="babatunde-adesina-issued-documents">
+              <h2 id="babatunde-adesina-issued-documents" class="display text-3xl text-[#123C35] sm:text-4xl mb-3">Issued prescriptions and documents</h2>
+              <p class="panel p-4 small muted">No prescriptions or documents have been issued.</p>
+            </section>
+            </div>
+          <section class="panel p-5 sm:p-6" aria-labelledby="babatunde-adesina-upload">
+            <h2 id="babatunde-adesina-upload" class="display text-3xl text-[#123C35] sm:text-4xl">Issue a medical document</h2>
+            <form class="mt-4 grid gap-4" action="#" method="POST" enctype="multipart/form-data" aria-labelledby="babatunde-adesina-upload">
+              <input type="hidden" name="patient_id" value="babatunde-adesina">
+              <div class="field">
+                <label for="babatunde-adesina-type">Document type</label>
+                <select id="babatunde-adesina-type" name="document_type" class="control" required>
+                  <option value="" selected disabled>Select a type</option>
+                  <option value="prescription">Prescription</option>
+                  <option value="lab_order">Lab Order</option>
+                  <option value="visit_summary">Visit Summary</option>
+                  <option value="medical_certificate">Medical Certificate</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="babatunde-adesina-document-title">Title</label>
+                <input id="babatunde-adesina-document-title" name="document_title" type="text" class="control" placeholder="For example, cardiology visit summary" maxlength="120" required>
+              </div>
+              <div class="field">
+                <label for="babatunde-adesina-notes">Instructions or notes (optional)</label>
+                <textarea id="babatunde-adesina-notes" name="instructions" class="control" rows="4" maxlength="2000"></textarea>
+              </div>
+              <div class="field">
+                <label for="babatunde-adesina-file">Medical document</label>
+                <label for="babatunde-adesina-file" class="flex min-h-25 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#9BB4A8] bg-[#F5F8F5] px-3 py-3 text-center text-[#123C35] hover:bg-[#E6EFEA] has-[:focus-visible]:outline-2">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> <span id="babatunde-adesina-filename" class="max-w-full wrap-anywhere">Choose a file</span>
+                  <span id="babatunde-adesina-file-types" class="small muted">PDF, JPG, or PNG</span>
+                  <input id="babatunde-adesina-file" name="document_file" class="sr-only" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="babatunde-adesina-file-types" data-filename-target="#babatunde-adesina-filename" required>
+                </label>
+              </div>
+              <button class="button w-fit" type="submit"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg> Upload document</button>
+              <p class="small muted">The preview displays the selected filename. Uploads require the backend.</p>
+            </form>
+          </section>
+          </div>
+        </article>
+        <!-- BACKEND_LOOP_END -->
+      </div>
+    </main>
+  </div>
+  <div id="november-lab-report" tabindex="-1" aria-hidden="true" aria-labelledby="november-lab-report-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="november-lab-report-title" class="display text-3xl text-[#123C35]">November lab report</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="november-lab-report" aria-label="Close november lab report"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Sample lab report attachment for the follow-up booked for 7 December 2026. This sample contains no clinical results.</p>
+      <div class="mt-5 flex flex-wrap items-center gap-3"><a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjUwID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChOb3ZlbWJlciBsYWIgcmVwb3J0KSBUaiAvRjEgMTEgVGYgMCAtMjggVGQgKGRva2l0YSB3YSAtIHNhbXBsZSBkb2N1bWVudCBmb3IgVHVuZGUgQmFrYXJlKSBUaiAwIC0yMiBUZCAoU2FtcGxlIGxhYiByZXBvcnQgYXR0YWNobWVudCBmb3IgdGhlIGZvbGxvdy11cCBib29rZWQgZm9yIDcgRGVjZW1iZXIgMjAyNi4gVGhpcyBzYW1wbGUgY29udGFpbnMgbm8gY2xpbmljYWwgcmVzdWx0cy4pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDAzMTEgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo2MTIKJSVFT0YK" download="november-lab-report.pdf" aria-label="Download november lab report">Download</a>
+        <button class="button button-outline" type="button" data-modal-hide="november-lab-report">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="cardiology-referral" tabindex="-1" aria-hidden="true" aria-labelledby="cardiology-referral-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="cardiology-referral-title" class="display text-3xl text-[#123C35]">Cardiology referral</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="cardiology-referral" aria-label="Close cardiology referral"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Sample clinic referral for the booked cardiology consultation. This attachment illustrates the referral format.</p>
+      <div class="mt-5 flex flex-wrap items-center gap-3"><a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjQ1ID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChDYXJkaW9sb2d5IHJlZmVycmFsKSBUaiAvRjEgMTEgVGYgMCAtMjggVGQgKGRva2l0YSB3YSAtIHNhbXBsZSBkb2N1bWVudCBmb3IgVHVuZGUgQmFrYXJlKSBUaiAwIC0yMiBUZCAoU2FtcGxlIGNsaW5pYyByZWZlcnJhbCBmb3IgdGhlIGJvb2tlZCBjYXJkaW9sb2d5IGNvbnN1bHRhdGlvbi4gVGhpcyBhdHRhY2htZW50IGlsbHVzdHJhdGVzIHRoZSByZWZlcnJhbCBmb3JtYXQuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNjA3CiUlRU9GCg==" download="cardiology-referral.pdf" aria-label="Download cardiology referral">Download</a>
+        <button class="button button-outline" type="button" data-modal-hide="cardiology-referral">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="prescription-record" tabindex="-1" aria-hidden="true" aria-labelledby="prescription-record-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="prescription-record-title" class="display text-3xl text-[#123C35]">Prescription record</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="prescription-record" aria-label="Close prescription record"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Sample prescription record for appointment MRD-NG-2026-0822. No medication or dosage is listed.</p>
+      <div class="mt-5 flex flex-wrap items-center gap-3"><a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjI5ID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChQcmVzY3JpcHRpb24gcmVjb3JkKSBUaiAvRjEgMTEgVGYgMCAtMjggVGQgKGRva2l0YSB3YSAtIHNhbXBsZSBkb2N1bWVudCBmb3IgVHVuZGUgQmFrYXJlKSBUaiAwIC0yMiBUZCAoU2FtcGxlIHByZXNjcmlwdGlvbiByZWNvcmQgZm9yIGFwcG9pbnRtZW50IE1SRC1ORy0yMDI2LTA4MjIuIE5vIG1lZGljYXRpb24gb3IgZG9zYWdlIGlzIGxpc3RlZC4pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQxIDAwMDAwIG4gCjAwMDAwMDAzMTEgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo1OTEKJSVFT0YK" download="prescription-record.pdf" aria-label="Download prescription record">Download</a>
+        <button class="button button-outline" type="button" data-modal-hide="prescription-record">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="cardiology-visit-summary" tabindex="-1" aria-hidden="true" aria-labelledby="cardiology-visit-summary-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="cardiology-visit-summary-title" class="display text-3xl text-[#123C35]">Cardiology visit summary</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="cardiology-visit-summary" aria-label="Close cardiology visit summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Sample visit summary for appointment MRD-NG-2026-0822. No private notes are included.</p>
+      <div class="mt-5 flex flex-wrap items-center gap-3"><a class="text-link small" href="data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUgODQyXSAvQ29udGVudHMgNSAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNCAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago1IDAgb2JqCjw8IC9MZW5ndGggMjI0ID4+CnN0cmVhbQpCVCAvRjEgMTcgVGYgNTQgNzc4IFRkIChDYXJkaW9sb2d5IHZpc2l0IHN1bW1hcnkpIFRqIC9GMSAxMSBUZiAwIC0yOCBUZCAoZG9raXRhIHdhIC0gc2FtcGxlIGRvY3VtZW50IGZvciBUdW5kZSBCYWthcmUpIFRqIDAgLTIyIFRkIChTYW1wbGUgdmlzaXQgc3VtbWFyeSBmb3IgYXBwb2ludG1lbnQgTVJELU5HLTIwMjYtMDgyMi4gTm8gcHJpdmF0ZSBub3RlcyBhcmUgaW5jbHVkZWQuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzExIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNTg2CiUlRU9GCg==" download="cardiology-visit-summary.pdf" aria-label="Download cardiology visit summary">Download</a>
+        <button class="button button-outline" type="button" data-modal-hide="cardiology-visit-summary">Close</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

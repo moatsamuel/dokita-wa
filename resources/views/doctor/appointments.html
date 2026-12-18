@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review assigned appointments, approve requests, and preview cardiology status updates.">
+  <title>Assigned appointments | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/patient.css">
+  <style>
+    .appointment-register:has(#appointment-status option[value="pending"]:checked) tr[data-status]:not([data-status="pending"]),
+    .appointment-register:has(#appointment-status option[value="confirmed"]:checked) tr[data-status]:not([data-status="confirmed"]),
+    .appointment-register:has(#appointment-status option[value="in_progress"]:checked) tr[data-status]:not([data-status="in_progress"]),
+    .appointment-register:has(#appointment-status option[value="completed"]:checked) tr[data-status]:not([data-status="completed"]),
+    .appointment-register:has(#appointment-status option[value="no_show"]:checked) tr[data-status]:not([data-status="no_show"]) { display: none; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Shared portal sidebar and top bar for backend templating. -->
+  <aside id="doctor-desktop-navigation" aria-labelledby="doctor-desktop-navigation-title" class="portal-desktop-sidebar fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+      </div>
+      <h2 id="doctor-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Doctor portal</h2>
+      <nav class="grid gap-1" aria-label="Doctor portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="appointments.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patient-record.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patient records</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="profile.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> My profile</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <aside id="doctor-navigation" tabindex="-1" aria-hidden="true" aria-labelledby="doctor-navigation-title" class="portal-drawer fixed inset-y-0 left-0 z-50 w-64! -translate-x-full transition-transform lg:hidden overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+        <button class="icon-button" type="button" data-drawer-hide="doctor-navigation" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 id="doctor-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Doctor portal</h2>
+      <nav class="grid gap-1" aria-label="Doctor portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="appointments.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patient-record.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patient records</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="profile.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> My profile</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <div class="min-h-screen lg:pl-64">
+    <header class="relative z-30 border-b border-[#E5E2DC] bg-white">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[82rem] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:px-10">
+        <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="doctor-navigation" data-drawer-toggle="doctor-navigation" data-drawer-placement="left" aria-controls="doctor-navigation" aria-label="Open doctor navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Doctor portal</span>
+        <div class="ml-auto flex min-w-0 items-center justify-end gap-2 sm:gap-4">
+          <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Available</span>
+          <button id="doctor-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="doctor-account-menu" data-dropdown-placement="bottom-end" aria-controls="doctor-account-menu">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
+            <span class="text-xs font-bold sm:text-sm">Dr. Adebayo Ogunleye</span><span class="portal-desktop-context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div id="doctor-account-menu" class="portal-account-menu panel hidden z-40 min-w-40 p-1 shadow-sm" aria-labelledby="doctor-account-button">
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="profile.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Profile</a>
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="../auth/login.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6m-1-8h11m-4-4 4 4-4 4"/></svg> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="portal-main">
+      <header class="mb-7 sm:mb-9">
+        <h1 class="display portal-title">Assigned appointments</h1>
+        <p class="mt-3 max-w-2xl muted">Review your cardiology appointments, approve requests, and record visit outcomes.</p>
+      </header>
+      <section class="appointment-register" aria-label="Assigned appointment register">
+        <form class="panel mb-5 p-4 sm:p-5" action="#" method="POST" aria-label="Filter appointments">
+          <div class="grid items-end gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)_auto]">
+            <div class="field">
+              <label for="appointment-status">Status</label>
+              <select id="appointment-status" name="status" class="control">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="no_show">No-Show</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="appointment-date">Appointment date</label>
+              <input id="appointment-date" name="appointment_date" type="date" class="control tabular-nums">
+            </div>
+            <div class="field">
+              <label for="patient-search">Patient name</label>
+              <input id="patient-search" name="patient_name" type="search" class="control" placeholder="Search patient name">
+            </div>
+            <button class="button button-outline opacity-60" type="submit" disabled aria-describedby="filter-preview-note">Apply filters</button>
+          </div>
+          <p id="filter-preview-note" class="mt-3 small muted">Status filters in this preview. Date and name searches require the backend.</p>
+        </form>
+        <div class="panel relative overflow-x-auto">
+          <table class="portal-table w-full min-w-[48rem] text-left text-sm">
+            <caption class="sr-only">Assigned cardiology appointments</caption>
+            <thead class="bg-[#F5F4EF] text-[#5C635E]">
+              <tr><th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Date and time</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody>
+              <!-- BACKEND_LOOP_START: assigned_appointments -->
+              <tr data-status="in_progress">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0838</th>
+                <td class="min-w-35"><span class="font-semibold">Tunde Bakare</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T08:30+01:00">Fri, 4 Dec 2026 · 8:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-sky-200 bg-sky-50 text-sky-800">In Progress</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0838" data-target-input="#update-appointment-id" aria-haspopup="dialog">Update status<span class="sr-only"> for Tunde Bakare</span></button>
+                    <a class="text-link" href="patient-record.html">View Patient<span class="sr-only"> Tunde Bakare</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="confirmed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0839</th>
+                <td class="min-w-35"><span class="font-semibold">Zainab Abdullahi</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T09:00+01:00">Fri, 4 Dec 2026 · 9:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0839" data-target-input="#update-appointment-id" aria-haspopup="dialog">Update status<span class="sr-only"> for Zainab Abdullahi</span></button>
+                    <a class="text-link" href="patient-record.html#zainab-abdullahi">View Patient<span class="sr-only"> Zainab Abdullahi</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="confirmed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0840</th>
+                <td class="min-w-35"><span class="font-semibold">Ngozi Eze</span><span class="block muted">Initial consultation</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T11:30+01:00">Fri, 4 Dec 2026 · 11:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0840" data-target-input="#update-appointment-id" aria-haspopup="dialog">Update status<span class="sr-only"> for Ngozi Eze</span></button>
+                    <a class="text-link" href="patient-record.html#ngozi-eze">View Patient<span class="sr-only"> Ngozi Eze</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="confirmed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0841</th>
+                <td class="min-w-35"><span class="font-semibold">Babatunde Adesina</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T14:00+01:00">Fri, 4 Dec 2026 · 2:00 pm WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0841" data-target-input="#update-appointment-id" aria-haspopup="dialog">Update status<span class="sr-only"> for Babatunde Adesina</span></button>
+                    <a class="text-link" href="patient-record.html#babatunde-adesina">View Patient<span class="sr-only"> Babatunde Adesina</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="confirmed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0842</th>
+                <td class="min-w-35"><span class="font-semibold">Tunde Bakare</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-07T09:00+01:00">Mon, 7 Dec 2026 · 9:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0842" data-target-input="#update-appointment-id" aria-haspopup="dialog">Update status<span class="sr-only"> for Tunde Bakare</span></button>
+                    <a class="text-link" href="patient-record.html">View Patient<span class="sr-only"> Tunde Bakare</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="pending">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0844</th>
+                <td class="min-w-35"><span class="font-semibold">Zainab Abdullahi</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-08T14:00+01:00">Tue, 8 Dec 2026 · 2:00 pm WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-amber-200 bg-amber-50 text-amber-800">Pending</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <form action="#" method="POST">
+                  <input type="hidden" name="appointment_reference" value="MRD-NG-2026-0844">
+                  <button class="button" type="submit" name="action" value="accept">Accept<span class="sr-only"> appointment for Zainab Abdullahi</span></button>
+                </form>
+                    <button class="button button-outline text-[#9C3F2C]!" type="button" data-modal-target="reject-appointment" data-modal-toggle="reject-appointment" data-record-id="MRD-NG-2026-0844" data-target-input="#reject-appointment-id" aria-haspopup="dialog">Reject<span class="sr-only"> appointment for Zainab Abdullahi</span></button>
+                    <a class="text-link" href="patient-record.html#zainab-abdullahi">View Patient<span class="sr-only"> Zainab Abdullahi</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="pending">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0845</th>
+                <td class="min-w-35"><span class="font-semibold">Ngozi Eze</span><span class="block muted">Initial consultation</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-09T10:00+01:00">Wed, 9 Dec 2026 · 10:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-amber-200 bg-amber-50 text-amber-800">Pending</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <form action="#" method="POST">
+                  <input type="hidden" name="appointment_reference" value="MRD-NG-2026-0845">
+                  <button class="button" type="submit" name="action" value="accept">Accept<span class="sr-only"> appointment for Ngozi Eze</span></button>
+                </form>
+                    <button class="button button-outline text-[#9C3F2C]!" type="button" data-modal-target="reject-appointment" data-modal-toggle="reject-appointment" data-record-id="MRD-NG-2026-0845" data-target-input="#reject-appointment-id" aria-haspopup="dialog">Reject<span class="sr-only"> appointment for Ngozi Eze</span></button>
+                    <a class="text-link" href="patient-record.html#ngozi-eze">View Patient<span class="sr-only"> Ngozi Eze</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="no_show">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0836</th>
+                <td class="min-w-35"><span class="font-semibold">Zainab Abdullahi</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-03T11:00+01:00">Thu, 3 Dec 2026 · 11:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-rose-200 bg-rose-50 text-rose-800">No-Show</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <a class="text-link" href="patient-record.html#zainab-abdullahi">View Patient<span class="sr-only"> Zainab Abdullahi</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0837</th>
+                <td class="min-w-35"><span class="font-semibold">Babatunde Adesina</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-03T10:00+01:00">Thu, 3 Dec 2026 · 10:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <a class="text-link" href="patient-record.html#babatunde-adesina">View Patient<span class="sr-only"> Babatunde Adesina</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0835</th>
+                <td class="min-w-35"><span class="font-semibold">Ngozi Eze</span><span class="block muted">Initial consultation</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-02T13:00+01:00">Wed, 2 Dec 2026 · 1:00 pm WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <a class="text-link" href="patient-record.html#ngozi-eze">View Patient<span class="sr-only"> Ngozi Eze</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0830</th>
+                <td class="min-w-35"><span class="font-semibold">Zainab Abdullahi</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-01T09:00+01:00">Tue, 1 Dec 2026 · 9:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <a class="text-link" href="patient-record.html#zainab-abdullahi">View Patient<span class="sr-only"> Zainab Abdullahi</span></a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0822</th>
+                <td class="min-w-35"><span class="font-semibold">Tunde Bakare</span><span class="block muted">Follow-up</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-11-26T10:30+01:00">Thu, 26 Nov 2026 · 10:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td class="min-w-45">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <a class="text-link" href="patient-record.html">View Patient<span class="sr-only"> Tunde Bakare</span></a>
+                  </div>
+                </td>
+              </tr>
+              <!-- BACKEND_LOOP_END -->
+            </tbody>
+          </table>
+        </div>
+        <!-- BACKEND_EMPTY_STATE -->
+        <p class="portal-empty panel p-4 small muted" hidden>No appointments match these filters.</p>
+      </section>
+    </main>
+  </div>
+  <div id="reject-appointment" tabindex="-1" aria-hidden="true" aria-labelledby="reject-appointment-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="reject-appointment-title" class="display text-3xl text-[#123C35]">Reject appointment</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="reject-appointment" aria-label="Close reject appointment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Give a reason for declining this request. Saving the decision requires the backend.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="reject-appointment-title">
+        <input type="hidden" id="reject-appointment-id" name="appointment_reference">
+        <input type="hidden" name="action" value="reject">
+        <div class="field">
+          <label for="rejection-reason">Reason for rejection</label>
+          <textarea class="control" id="rejection-reason" name="rejection_reason" rows="3" maxlength="500" required></textarea>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="reject-appointment">Keep request</button>
+          <button class="button border-[#9C3F2C]! bg-[#9C3F2C]! hover:bg-[#803424]!" type="submit">Reject appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="update-appointment" tabindex="-1" aria-hidden="true" aria-labelledby="update-appointment-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="update-appointment-title" class="display text-3xl text-[#123C35]">Update appointment status</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="update-appointment" aria-label="Close update appointment status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Select the new status and record relevant notes. Saving changes requires the backend.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="update-appointment-title">
+        <input type="hidden" id="update-appointment-id" name="appointment_reference">
+        <input type="hidden" name="action" value="update_status">
+        <div class="field">
+          <label for="new-appointment-status">New status</label>
+          <select id="new-appointment-status" name="appointment_status" class="control" required>
+            <option value="" selected disabled>Choose a status</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="no_show">No-Show</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="clinical-notes">Clinical notes (optional)</label>
+          <textarea id="clinical-notes" name="clinical_notes" class="control" maxlength="2000" rows="4"></textarea>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="update-appointment">Cancel</button>
+          <button class="button" type="submit">Save status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

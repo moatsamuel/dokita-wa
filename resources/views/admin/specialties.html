@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add, edit and manage appointment specialties and their doctor assignments.">
+  <title>Manage specialties | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/patient.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Shared portal sidebar and top bar for backend templating. -->
+  <aside id="admin-desktop-navigation" aria-labelledby="admin-desktop-navigation-title" class="portal-desktop-sidebar fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+      </div>
+      <h2 id="admin-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="doctors.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="specialties.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <aside id="admin-navigation" tabindex="-1" aria-hidden="true" aria-labelledby="admin-navigation-title" class="portal-drawer fixed inset-y-0 left-0 z-50 w-64! -translate-x-full transition-transform lg:hidden overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+        <button class="icon-button" type="button" data-drawer-hide="admin-navigation" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 id="admin-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="doctors.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="specialties.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <div class="min-h-screen lg:pl-64">
+    <header class="relative z-30 border-b border-[#E5E2DC] bg-white">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[82rem] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:px-10">
+        <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="admin-navigation" data-drawer-toggle="admin-navigation" data-drawer-placement="left" aria-controls="admin-navigation" aria-label="Open administrator navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Administrator portal</span>
+        <div class="ml-auto">
+          <button id="admin-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="admin-account-menu" data-dropdown-placement="bottom-end" aria-controls="admin-account-menu">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
+            <span class="text-xs font-bold sm:text-sm">Amaka Okonkwo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="admin-account-menu" class="portal-account-menu panel hidden z-40 min-w-40 p-1 shadow-sm" aria-labelledby="admin-account-button">
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="../auth/login.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6m-1-8h11m-4-4 4 4-4 4"/></svg> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="portal-main">
+      <div class="flex flex-wrap items-start justify-between gap-x-4">
+      <header class="mb-7 sm:mb-9">
+        <h1 class="display portal-title">Specialties</h1>
+        <p class="mt-3 max-w-2xl muted">Manage the categories patients use to find a doctor.</p>
+      </header>
+        <button class="button mb-4 shrink-0 sm:mt-2" type="button" data-modal-target="add-specialty" data-modal-toggle="add-specialty" aria-haspopup="dialog">Add Specialty</button>
+      </div>
+      <section aria-label="Specialty directory">
+        <div class="panel relative overflow-x-auto">
+          <table class="portal-table w-full min-w-[47rem] text-left text-sm">
+            <caption class="sr-only">Specialties</caption>
+            <thead class="bg-[#F5F4EF] text-[#5C635E]">
+              <tr><th scope="col">Specialty</th><th scope="col">Description</th><th scope="col">Assigned doctors</th><th scope="col">Status</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody>
+              <!-- BACKEND_LOOP_START: specialties -->
+              <tr>
+                <th scope="row" class="min-w-39 font-bold text-[#123C35]">Cardiology</th>
+                <td class="min-w-53 muted">Heart health, blood pressure, and follow-up care.</td>
+                <td class="tabular-nums">2</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-specialty-cardiology" data-modal-toggle="edit-specialty-cardiology" data-record-id="cardiology" data-target-input="#edit-specialty-cardiology-id" aria-haspopup="dialog" aria-label="Edit Cardiology">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="delete-specialty" data-modal-toggle="delete-specialty" data-record-id="cardiology" data-target-input="#delete-specialty-id" aria-haspopup="dialog" aria-label="Delete Cardiology">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-39 font-bold text-[#123C35]">Pediatrics</th>
+                <td class="min-w-53 muted">Checkups and consultations for infants, children, and teens.</td>
+                <td class="tabular-nums">1</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-specialty-pediatrics" data-modal-toggle="edit-specialty-pediatrics" data-record-id="pediatrics" data-target-input="#edit-specialty-pediatrics-id" aria-haspopup="dialog" aria-label="Edit Pediatrics">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="delete-specialty" data-modal-toggle="delete-specialty" data-record-id="pediatrics" data-target-input="#delete-specialty-id" aria-haspopup="dialog" aria-label="Delete Pediatrics">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-39 font-bold text-[#123C35]">Orthopedics</th>
+                <td class="min-w-53 muted">Care for bones, joints, and movement.</td>
+                <td class="tabular-nums">2</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-specialty-orthopedics" data-modal-toggle="edit-specialty-orthopedics" data-record-id="orthopedics" data-target-input="#edit-specialty-orthopedics-id" aria-haspopup="dialog" aria-label="Edit Orthopedics">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="delete-specialty" data-modal-toggle="delete-specialty" data-record-id="orthopedics" data-target-input="#delete-specialty-id" aria-haspopup="dialog" aria-label="Delete Orthopedics">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-39 font-bold text-[#123C35]">Dermatology</th>
+                <td class="min-w-53 muted">Consultations for skin, hair, and nail concerns.</td>
+                <td class="tabular-nums">1</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-specialty-dermatology" data-modal-toggle="edit-specialty-dermatology" data-record-id="dermatology" data-target-input="#edit-specialty-dermatology-id" aria-haspopup="dialog" aria-label="Edit Dermatology">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="delete-specialty" data-modal-toggle="delete-specialty" data-record-id="dermatology" data-target-input="#delete-specialty-id" aria-haspopup="dialog" aria-label="Delete Dermatology">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-39 font-bold text-[#123C35]">General Medicine</th>
+                <td class="min-w-53 muted">Routine checkups, new symptoms, and ongoing care.</td>
+                <td class="tabular-nums">2</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-specialty-general-medicine" data-modal-toggle="edit-specialty-general-medicine" data-record-id="general-medicine" data-target-input="#edit-specialty-general-medicine-id" aria-haspopup="dialog" aria-label="Edit General Medicine">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="delete-specialty" data-modal-toggle="delete-specialty" data-record-id="general-medicine" data-target-input="#delete-specialty-id" aria-haspopup="dialog" aria-label="Delete General Medicine">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="min-w-39 font-bold text-[#123C35]">Obstetrics &amp; Gynecology</th>
+                <td class="min-w-53 muted">Reproductive health, pregnancy care, and routine consultations.</td>
+                <td class="tabular-nums">1</td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Active</span></td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <button class="text-link" type="button" data-modal-target="edit-specialty-obstetrics-gynecology" data-modal-toggle="edit-specialty-obstetrics-gynecology" data-record-id="obstetrics-gynecology" data-target-input="#edit-specialty-obstetrics-gynecology-id" aria-haspopup="dialog" aria-label="Edit Obstetrics &amp; Gynecology">Edit</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="delete-specialty" data-modal-toggle="delete-specialty" data-record-id="obstetrics-gynecology" data-target-input="#delete-specialty-id" aria-haspopup="dialog" aria-label="Delete Obstetrics &amp; Gynecology">Delete</button>
+                  </div>
+                </td>
+              </tr>
+              <!-- BACKEND_LOOP_END -->
+            </tbody>
+          </table>
+        </div>
+        <!-- BACKEND_EMPTY_STATE -->
+        <p class="portal-empty panel p-4 small muted" hidden>No specialties are available.</p>
+      </section>
+    </main>
+  </div>
+  <div id="add-specialty" tabindex="-1" aria-hidden="true" aria-labelledby="add-specialty-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="add-specialty-title" class="display text-3xl text-[#123C35]">Add specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="add-specialty" aria-label="Close add specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="add-specialty-title">
+        <input type="hidden" name="action" value="create_specialty">
+        <div class="field">
+          <label for="add-specialty-name">Specialty name</label>
+          <input class="control" id="add-specialty-name" name="name" type="text" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="add-specialty-description">Description</label>
+          <textarea class="control" id="add-specialty-description" name="description" rows="3" maxlength="800" required></textarea>
+        </div>
+        <div class="field">
+          <label for="add-specialty-status">Status</label>
+          <select class="control" id="add-specialty-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="add-specialty">Close</button>
+          <button class="button" type="submit">Add specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- BACKEND_LOOP_START: specialty_edit_modals -->
+  <div id="edit-specialty-cardiology" tabindex="-1" aria-hidden="true" aria-labelledby="edit-specialty-cardiology-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-specialty-cardiology-title" class="display text-3xl text-[#123C35]">Edit specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-specialty-cardiology" aria-label="Close edit specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Cardiology</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-specialty-cardiology-title">
+        <input type="hidden" name="action" value="update_specialty">
+        <input type="hidden" id="edit-specialty-cardiology-id" name="specialty_id">
+        <div class="field">
+          <label for="edit-specialty-cardiology-name">Specialty name</label>
+          <input class="control" id="edit-specialty-cardiology-name" name="name" type="text" value="Cardiology" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-cardiology-description">Description</label>
+          <textarea class="control" id="edit-specialty-cardiology-description" name="description" rows="3" maxlength="800" required>Heart health, blood pressure, and follow-up care.</textarea>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-cardiology-status">Status</label>
+          <select class="control" id="edit-specialty-cardiology-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-specialty-cardiology">Close</button>
+          <button class="button" type="submit">Save specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-specialty-pediatrics" tabindex="-1" aria-hidden="true" aria-labelledby="edit-specialty-pediatrics-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-specialty-pediatrics-title" class="display text-3xl text-[#123C35]">Edit specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-specialty-pediatrics" aria-label="Close edit specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Pediatrics</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-specialty-pediatrics-title">
+        <input type="hidden" name="action" value="update_specialty">
+        <input type="hidden" id="edit-specialty-pediatrics-id" name="specialty_id">
+        <div class="field">
+          <label for="edit-specialty-pediatrics-name">Specialty name</label>
+          <input class="control" id="edit-specialty-pediatrics-name" name="name" type="text" value="Pediatrics" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-pediatrics-description">Description</label>
+          <textarea class="control" id="edit-specialty-pediatrics-description" name="description" rows="3" maxlength="800" required>Checkups and consultations for infants, children, and teens.</textarea>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-pediatrics-status">Status</label>
+          <select class="control" id="edit-specialty-pediatrics-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-specialty-pediatrics">Close</button>
+          <button class="button" type="submit">Save specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-specialty-orthopedics" tabindex="-1" aria-hidden="true" aria-labelledby="edit-specialty-orthopedics-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-specialty-orthopedics-title" class="display text-3xl text-[#123C35]">Edit specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-specialty-orthopedics" aria-label="Close edit specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Orthopedics</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-specialty-orthopedics-title">
+        <input type="hidden" name="action" value="update_specialty">
+        <input type="hidden" id="edit-specialty-orthopedics-id" name="specialty_id">
+        <div class="field">
+          <label for="edit-specialty-orthopedics-name">Specialty name</label>
+          <input class="control" id="edit-specialty-orthopedics-name" name="name" type="text" value="Orthopedics" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-orthopedics-description">Description</label>
+          <textarea class="control" id="edit-specialty-orthopedics-description" name="description" rows="3" maxlength="800" required>Care for bones, joints, and movement.</textarea>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-orthopedics-status">Status</label>
+          <select class="control" id="edit-specialty-orthopedics-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-specialty-orthopedics">Close</button>
+          <button class="button" type="submit">Save specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-specialty-dermatology" tabindex="-1" aria-hidden="true" aria-labelledby="edit-specialty-dermatology-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-specialty-dermatology-title" class="display text-3xl text-[#123C35]">Edit specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-specialty-dermatology" aria-label="Close edit specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Dermatology</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-specialty-dermatology-title">
+        <input type="hidden" name="action" value="update_specialty">
+        <input type="hidden" id="edit-specialty-dermatology-id" name="specialty_id">
+        <div class="field">
+          <label for="edit-specialty-dermatology-name">Specialty name</label>
+          <input class="control" id="edit-specialty-dermatology-name" name="name" type="text" value="Dermatology" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-dermatology-description">Description</label>
+          <textarea class="control" id="edit-specialty-dermatology-description" name="description" rows="3" maxlength="800" required>Consultations for skin, hair, and nail concerns.</textarea>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-dermatology-status">Status</label>
+          <select class="control" id="edit-specialty-dermatology-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-specialty-dermatology">Close</button>
+          <button class="button" type="submit">Save specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-specialty-general-medicine" tabindex="-1" aria-hidden="true" aria-labelledby="edit-specialty-general-medicine-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-specialty-general-medicine-title" class="display text-3xl text-[#123C35]">Edit specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-specialty-general-medicine" aria-label="Close edit specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">General Medicine</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-specialty-general-medicine-title">
+        <input type="hidden" name="action" value="update_specialty">
+        <input type="hidden" id="edit-specialty-general-medicine-id" name="specialty_id">
+        <div class="field">
+          <label for="edit-specialty-general-medicine-name">Specialty name</label>
+          <input class="control" id="edit-specialty-general-medicine-name" name="name" type="text" value="General Medicine" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-general-medicine-description">Description</label>
+          <textarea class="control" id="edit-specialty-general-medicine-description" name="description" rows="3" maxlength="800" required>Routine checkups, new symptoms, and ongoing care.</textarea>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-general-medicine-status">Status</label>
+          <select class="control" id="edit-specialty-general-medicine-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-specialty-general-medicine">Close</button>
+          <button class="button" type="submit">Save specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="edit-specialty-obstetrics-gynecology" tabindex="-1" aria-hidden="true" aria-labelledby="edit-specialty-obstetrics-gynecology-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="edit-specialty-obstetrics-gynecology-title" class="display text-3xl text-[#123C35]">Edit specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="edit-specialty-obstetrics-gynecology" aria-label="Close edit specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Obstetrics &amp; Gynecology</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="edit-specialty-obstetrics-gynecology-title">
+        <input type="hidden" name="action" value="update_specialty">
+        <input type="hidden" id="edit-specialty-obstetrics-gynecology-id" name="specialty_id">
+        <div class="field">
+          <label for="edit-specialty-obstetrics-gynecology-name">Specialty name</label>
+          <input class="control" id="edit-specialty-obstetrics-gynecology-name" name="name" type="text" value="Obstetrics &amp; Gynecology" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-obstetrics-gynecology-description">Description</label>
+          <textarea class="control" id="edit-specialty-obstetrics-gynecology-description" name="description" rows="3" maxlength="800" required>Reproductive health, pregnancy care, and routine consultations.</textarea>
+        </div>
+        <div class="field">
+          <label for="edit-specialty-obstetrics-gynecology-status">Status</label>
+          <select class="control" id="edit-specialty-obstetrics-gynecology-status" name="status" required>
+            <option value="active" selected>Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="edit-specialty-obstetrics-gynecology">Close</button>
+          <button class="button" type="submit">Save specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- BACKEND_LOOP_END -->
+  <div id="delete-specialty" tabindex="-1" aria-hidden="true" aria-labelledby="delete-specialty-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="delete-specialty-title" class="display text-3xl text-[#123C35]">Delete specialty</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="delete-specialty" aria-label="Close delete specialty"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Review the selected specialty and check its current doctor assignments before deleting it.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="delete-specialty-title">
+        <input type="hidden" name="action" value="delete_specialty">
+        <div class="field">
+          <label for="delete-specialty-id">Specialty record ID</label>
+          <input class="control" id="delete-specialty-id" name="specialty_id" type="text" readonly>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="delete-specialty">Close</button>
+          <button class="button border-[#9C3F2C]! bg-[#9C3F2C]! hover:bg-[#803424]!" type="submit">Delete specialty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

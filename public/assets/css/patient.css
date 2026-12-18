@@ -1,0 +1,117 @@
+/* Patient portal layout and controls */
+.portal-main {
+  width: min(100%, 82rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 3.25rem);
+}
+.portal-title {
+  font-size: clamp(2.85rem, 5vw, 4.7rem);
+  line-height: .97;
+  color: var(--brand-primary);
+}
+.portal-account-menu:not(.hidden) {
+  display: block;
+}
+.portal-drawer {
+  width: min(100vw, 27rem);
+}
+.portal-empty[hidden] {
+  display: none;
+}
+.portal-table td, .portal-table th {
+  padding: .85rem 1rem;
+  vertical-align: middle;
+}
+.portal-table tbody :is(th, td) {
+  border-top: 1px solid var(--border-subtle);
+}
+.portal-table tbody tr:hover {
+  background: #FAF9F6;
+}
+.portal-radio {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  color: var(--brand-primary);
+  accent-color: var(--brand-primary);
+}
+.portal-choice:has(input:checked) {
+  border-color: #93AB9E;
+  background: var(--brand-tint);
+}
+.portal-desktop-sidebar, .portal-desktop-context {
+  display: none;
+}
+#patient-navigation[aria-hidden="true"], .portal-drawer[aria-hidden="true"] {
+  visibility: hidden;
+}
+@media (min-width: 64rem) {
+  #patient-navigation, .portal-mobile-trigger {
+    display: none;
+  }
+  .portal-desktop-sidebar, .portal-desktop-context {
+    display: block;
+  }
+}
+@media print {
+  .patient-shell {
+    padding: 0 !important;
+  }
+  .portal-main {
+    display: block;
+  }
+  .receipt-print {
+    max-width: none;
+    break-inside: avoid;
+  }
+}
+
+/* Sample booking slot selection */
+.booking-flow [data-slot], .booking-flow [data-payment-slot] {
+  display: none;
+}
+.booking-flow:has(#slot-monday-early:checked) [data-slot="monday-early"] {
+  display: inline;
+}
+.booking-flow:has(#slot-monday-early:checked) [data-payment-slot="monday-early"] {
+  display: inline-flex;
+}
+.booking-flow:has(#slot-monday-late:checked) [data-slot="monday-late"] {
+  display: inline;
+}
+.booking-flow:has(#slot-monday-late:checked) [data-payment-slot="monday-late"] {
+  display: inline-flex;
+}
+.booking-flow:has(#slot-tuesday:checked) [data-slot="tuesday"] {
+  display: inline;
+}
+.booking-flow:has(#slot-tuesday:checked) [data-payment-slot="tuesday"] {
+  display: inline-flex;
+}
+
+/* Booking summary */
+.checkout [data-slot] {
+  display: none;
+}
+.checkout:not(:has(.slot-anchor:target)) [data-slot="monday-early"],
+.checkout:has(#slot-monday-late:target) [data-slot="monday-late"],
+.checkout:has(#slot-tuesday:target) [data-slot="tuesday"] {
+  display: inline;
+}
+.checkout .button:disabled {
+  border-color: var(--border-subtle);
+  background: var(--brand-tint);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Printable confirmation */
+@media print {
+  .receipt-print {
+    padding: 1.25rem !important;
+    print-color-adjust: exact;
+  }
+  .receipt-print dd {
+    overflow-wrap: anywhere;
+  }
+}

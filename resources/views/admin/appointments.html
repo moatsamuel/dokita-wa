@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Filter the booking register and preview appointment details, status updates, doctor reassignment, and cancellation.">
+  <title>Manage appointments | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/patient.css">
+  <style>
+    .admin-appointment-register:has(#filter-status option[value="pending"]:checked) tr[data-status]:not([data-status="pending"]),
+    .admin-appointment-register:has(#filter-status option[value="confirmed"]:checked) tr[data-status]:not([data-status="confirmed"]),
+    .admin-appointment-register:has(#filter-status option[value="in-progress"]:checked) tr[data-status]:not([data-status="in-progress"]),
+    .admin-appointment-register:has(#filter-status option[value="completed"]:checked) tr[data-status]:not([data-status="completed"]),
+    .admin-appointment-register:has(#filter-status option[value="no-show"]:checked) tr[data-status]:not([data-status="no-show"]),
+    .admin-appointment-register:has(#filter-status option[value="cancelled"]:checked) tr[data-status]:not([data-status="cancelled"]),
+    .admin-appointment-register:has(#filter-specialty option[value="cardiology"]:checked) tr[data-specialty]:not([data-specialty="cardiology"]),
+    .admin-appointment-register:has(#filter-specialty option[value="pediatrics"]:checked) tr[data-specialty]:not([data-specialty="pediatrics"]),
+    .admin-appointment-register:has(#filter-specialty option[value="orthopedics"]:checked) tr[data-specialty]:not([data-specialty="orthopedics"]),
+    .admin-appointment-register:has(#filter-specialty option[value="dermatology"]:checked) tr[data-specialty]:not([data-specialty="dermatology"]),
+    .admin-appointment-register:has(#filter-specialty option[value="general-medicine"]:checked) tr[data-specialty]:not([data-specialty="general-medicine"]),
+    .admin-appointment-register:has(#filter-specialty option[value="obstetrics-gynecology"]:checked) tr[data-specialty]:not([data-specialty="obstetrics-gynecology"]),
+    .admin-appointment-register:has(#filter-doctor option[value="adebayo-ogunleye"]:checked) tr[data-doctor]:not([data-doctor="adebayo-ogunleye"]),
+    .admin-appointment-register:has(#filter-doctor option[value="chidinma-okafor"]:checked) tr[data-doctor]:not([data-doctor="chidinma-okafor"]),
+    .admin-appointment-register:has(#filter-doctor option[value="ibrahim-danjuma"]:checked) tr[data-doctor]:not([data-doctor="ibrahim-danjuma"]),
+    .admin-appointment-register:has(#filter-doctor option[value="funke-adeyemi"]:checked) tr[data-doctor]:not([data-doctor="funke-adeyemi"]),
+    .admin-appointment-register:has(#filter-doctor option[value="emeka-nwosu"]:checked) tr[data-doctor]:not([data-doctor="emeka-nwosu"]),
+    .admin-appointment-register:has(#filter-doctor option[value="hauwa-bello"]:checked) tr[data-doctor]:not([data-doctor="hauwa-bello"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-11-27"]:checked) tr[data-date]:not([data-date="2026-11-27"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-11-30"]:checked) tr[data-date]:not([data-date="2026-11-30"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-01"]:checked) tr[data-date]:not([data-date="2026-12-01"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-03"]:checked) tr[data-date]:not([data-date="2026-12-03"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-04"]:checked) tr[data-date]:not([data-date="2026-12-04"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-07"]:checked) tr[data-date]:not([data-date="2026-12-07"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-08"]:checked) tr[data-date]:not([data-date="2026-12-08"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-09"]:checked) tr[data-date]:not([data-date="2026-12-09"]),
+    .admin-appointment-register:has(#filter-date option[value="2026-12-14"]:checked) tr[data-date]:not([data-date="2026-12-14"]) {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Shared portal sidebar and top bar for backend templating. -->
+  <aside id="admin-desktop-navigation" aria-labelledby="admin-desktop-navigation-title" class="portal-desktop-sidebar fixed inset-y-0 left-0 z-30 w-64 overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+      </div>
+      <h2 id="admin-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="doctors.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="specialties.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="appointments.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <aside id="admin-navigation" tabindex="-1" aria-hidden="true" aria-labelledby="admin-navigation-title" class="portal-drawer fixed inset-y-0 left-0 z-50 w-64! -translate-x-full transition-transform lg:hidden overflow-y-auto border-r border-[#E5E2DC] bg-[#FDFCF9]">
+    <div class="flex min-h-screen flex-col p-5">
+      <div class="mb-9 flex items-center justify-between gap-2">
+        <a class="brand" href="dashboard.html"><span class="brand-mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></span><span class="brand-name">dokita wa</span></a>
+        <button class="icon-button" type="button" data-drawer-hide="admin-navigation" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <h2 id="admin-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Administrator portal</h2>
+      <nav class="grid gap-1" aria-label="Administrator portal navigation">
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="dashboard.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="doctors.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> Doctors</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="specialties.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg> Specialties</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patients.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patients</a>
+        <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="appointments.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
+      </nav>
+      <a class="nav-link mt-auto w-fit px-3 pt-6" href="../index.html">Back to public site</a>
+    </div>
+  </aside>
+  <div class="min-h-screen lg:pl-64">
+    <header class="relative z-30 border-b border-[#E5E2DC] bg-white">
+      <div class="mx-auto flex min-h-[4.5rem] max-w-[82rem] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-7 lg:px-10">
+        <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="admin-navigation" data-drawer-toggle="admin-navigation" data-drawer-placement="left" aria-controls="admin-navigation" aria-label="Open administrator navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Administrator portal</span>
+        <div class="ml-auto">
+          <button id="admin-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="admin-account-menu" data-dropdown-placement="bottom-end" aria-controls="admin-account-menu">
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
+            <span class="text-xs font-bold sm:text-sm">Amaka Okonkwo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="admin-account-menu" class="portal-account-menu panel hidden z-40 min-w-40 p-1 shadow-sm" aria-labelledby="admin-account-button">
+            <a class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-[#E6EFEA]" href="../auth/login.html"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5v16h6m-1-8h11m-4-4 4 4-4 4"/></svg> Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="portal-main">
+      <header class="mb-7 sm:mb-9">
+        <h1 class="display portal-title">Appointments</h1>
+        <p class="mt-3 max-w-2xl muted">Review bookings across the platform and manage doctor assignments.</p>
+      </header>
+      <section class="admin-appointment-register" aria-label="Appointment register">
+        <form class="panel mb-5 p-4 sm:p-5" action="#" method="POST" aria-label="Filter appointments">
+          <div class="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="field">
+              <label for="filter-status">Status</label>
+              <select class="control" id="filter-status" name="status">
+                <option value="" selected>All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="no-show">No-Show</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-specialty">Specialty</label>
+              <select class="control" id="filter-specialty" name="specialty_id">
+                <option value="" selected>All specialties</option>
+                <option value="cardiology">Cardiology</option>
+                <option value="pediatrics">Pediatrics</option>
+                <option value="orthopedics">Orthopedics</option>
+                <option value="dermatology">Dermatology</option>
+                <option value="general-medicine">General Medicine</option>
+                <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-doctor">Doctor</label>
+              <select class="control" id="filter-doctor" name="doctor_id">
+                <option value="" selected>All doctors</option>
+                <option value="adebayo-ogunleye">Dr. Adebayo Ogunleye</option>
+                <option value="chidinma-okafor">Dr. Chidinma Okafor</option>
+                <option value="ibrahim-danjuma">Dr. Ibrahim Danjuma</option>
+                <option value="funke-adeyemi">Dr. Funke Adeyemi</option>
+                <option value="emeka-nwosu">Dr. Emeka Nwosu</option>
+                <option value="hauwa-bello">Dr. Hauwa Bello</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-date">Appointment date</label>
+              <select class="control" id="filter-date" name="appointment_date">
+                <option value="" selected>All dates</option>
+                <option value="2026-11-27">Fri, 27 Nov 2026</option>
+                <option value="2026-11-30">Mon, 30 Nov 2026</option>
+                <option value="2026-12-01">Tue, 1 Dec 2026</option>
+                <option value="2026-12-03">Thu, 3 Dec 2026</option>
+                <option value="2026-12-04">Fri, 4 Dec 2026</option>
+                <option value="2026-12-07">Mon, 7 Dec 2026</option>
+                <option value="2026-12-08">Tue, 8 Dec 2026</option>
+                <option value="2026-12-09">Wed, 9 Dec 2026</option>
+                <option value="2026-12-14">Mon, 14 Dec 2026</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-3 flex justify-end">
+            <button class="button button-outline" type="reset">Reset filters</button>
+          </div>
+        </form>
+        <div class="panel relative overflow-x-auto">
+          <table class="portal-table w-full min-w-[61rem] text-left text-sm">
+            <caption class="sr-only">Appointments</caption>
+            <thead class="bg-[#F5F4EF] text-[#5C635E]">
+              <tr><th scope="col">Reference</th><th scope="col">Patient</th><th scope="col">Doctor and specialty</th><th scope="col">Date and time</th><th scope="col">Status</th><th scope="col">Payment</th><th scope="col">Actions</th></tr>
+            </thead>
+            <tbody>
+              <!-- BACKEND_LOOP_START: appointments -->
+              <tr data-status="pending" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-09">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0845</th>
+                <td class="min-w-33 font-semibold">Ngozi Eze</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-09T10:00+01:00">Wed, 9 Dec 2026 · 10:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Pending</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0845" data-drawer-show="appointment-0845" data-drawer-placement="right" aria-controls="appointment-0845" aria-label="View details for MRD-NG-2026-0845">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0845" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0845">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0845" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0845">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0845" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0845">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="pending" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-08">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0844</th>
+                <td class="min-w-33 font-semibold">Zainab Abdullahi</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-08T14:00+01:00">Tue, 8 Dec 2026 · 2:00 pm WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Pending</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0844" data-drawer-show="appointment-0844" data-drawer-placement="right" aria-controls="appointment-0844" aria-label="View details for MRD-NG-2026-0844">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0844" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0844">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0844" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0844">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0844" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0844">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="pending" data-specialty="dermatology" data-doctor="funke-adeyemi" data-date="2026-12-14">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0843</th>
+                <td class="min-w-33 font-semibold">Tunde Bakare</td>
+                <td class="min-w-41">Dr. Funke Adeyemi<span class="block muted">Dermatology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-14T10:00+01:00">Mon, 14 Dec 2026 · 10:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Pending</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0843" data-drawer-show="appointment-0843" data-drawer-placement="right" aria-controls="appointment-0843" aria-label="View details for MRD-NG-2026-0843">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0843" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0843">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0843" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0843">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0843" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0843">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="confirmed" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-07">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0842</th>
+                <td class="min-w-33 font-semibold">Tunde Bakare</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-07T09:00+01:00">Mon, 7 Dec 2026 · 9:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0842" data-drawer-show="appointment-0842" data-drawer-placement="right" aria-controls="appointment-0842" aria-label="View details for MRD-NG-2026-0842">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0842" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0842">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0842" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0842">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0842" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0842">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="confirmed" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-04">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0841</th>
+                <td class="min-w-33 font-semibold">Babatunde Adesina</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T14:00+01:00">Fri, 4 Dec 2026 · 2:00 pm WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0841" data-drawer-show="appointment-0841" data-drawer-placement="right" aria-controls="appointment-0841" aria-label="View details for MRD-NG-2026-0841">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0841" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0841">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0841" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0841">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0841" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0841">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="confirmed" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-04">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0840</th>
+                <td class="min-w-33 font-semibold">Ngozi Eze</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T11:30+01:00">Fri, 4 Dec 2026 · 11:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0840" data-drawer-show="appointment-0840" data-drawer-placement="right" aria-controls="appointment-0840" aria-label="View details for MRD-NG-2026-0840">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0840" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0840">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0840" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0840">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0840" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0840">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="confirmed" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-04">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0839</th>
+                <td class="min-w-33 font-semibold">Zainab Abdullahi</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T09:00+01:00">Fri, 4 Dec 2026 · 9:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0839" data-drawer-show="appointment-0839" data-drawer-placement="right" aria-controls="appointment-0839" aria-label="View details for MRD-NG-2026-0839">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0839" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0839">Update Status</button>
+                    <button class="text-link" type="button" data-modal-target="reassign-doctor" data-modal-toggle="reassign-doctor" data-record-id="MRD-NG-2026-0839" data-target-input="#reassign-appointment-reference" aria-haspopup="dialog" aria-label="Reassign doctor for MRD-NG-2026-0839">Reassign Doctor</button>
+                    <button class="font-bold text-[#9C3F2C] underline underline-offset-4" type="button" data-modal-target="cancel-appointment" data-modal-toggle="cancel-appointment" data-record-id="MRD-NG-2026-0839" data-target-input="#cancel-appointment-reference" aria-haspopup="dialog" aria-label="Cancel MRD-NG-2026-0839">Cancel</button></div>
+                </td>
+              </tr>
+              <tr data-status="in-progress" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-04">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0838</th>
+                <td class="min-w-33 font-semibold">Tunde Bakare</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-04T08:30+01:00">Fri, 4 Dec 2026 · 8:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-sky-200 bg-sky-50 text-sky-800">In Progress</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0838" data-drawer-show="appointment-0838" data-drawer-placement="right" aria-controls="appointment-0838" aria-label="View details for MRD-NG-2026-0838">View Details</button>
+                    <button class="text-link" type="button" data-modal-target="update-appointment" data-modal-toggle="update-appointment" data-record-id="MRD-NG-2026-0838" data-target-input="#update-appointment-reference" aria-haspopup="dialog" aria-label="Update status for MRD-NG-2026-0838">Update Status</button></div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-03">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0837</th>
+                <td class="min-w-33 font-semibold">Babatunde Adesina</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-03T10:00+01:00">Thu, 3 Dec 2026 · 10:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0837" data-drawer-show="appointment-0837" data-drawer-placement="right" aria-controls="appointment-0837" aria-label="View details for MRD-NG-2026-0837">View Details</button></div>
+                </td>
+              </tr>
+              <tr data-status="no-show" data-specialty="cardiology" data-doctor="adebayo-ogunleye" data-date="2026-12-03">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0836</th>
+                <td class="min-w-33 font-semibold">Zainab Abdullahi</td>
+                <td class="min-w-41">Dr. Adebayo Ogunleye<span class="block muted">Cardiology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-03T11:00+01:00">Thu, 3 Dec 2026 · 11:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">No-Show</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0836" data-drawer-show="appointment-0836" data-drawer-placement="right" aria-controls="appointment-0836" aria-label="View details for MRD-NG-2026-0836">View Details</button></div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-specialty="obstetrics-gynecology" data-doctor="hauwa-bello" data-date="2026-12-01">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0829</th>
+                <td class="min-w-33 font-semibold">Ngozi Eze</td>
+                <td class="min-w-41">Dr. Hauwa Bello<span class="block muted">Obstetrics &amp; Gynecology</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-01T11:30+01:00">Tue, 1 Dec 2026 · 11:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0829" data-drawer-show="appointment-0829" data-drawer-placement="right" aria-controls="appointment-0829" aria-label="View details for MRD-NG-2026-0829">View Details</button></div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-specialty="pediatrics" data-doctor="chidinma-okafor" data-date="2026-12-01">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0828</th>
+                <td class="min-w-33 font-semibold">Zainab Abdullahi</td>
+                <td class="min-w-41">Dr. Chidinma Okafor<span class="block muted">Pediatrics</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-12-01T10:30+01:00">Tue, 1 Dec 2026 · 10:30 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0828" data-drawer-show="appointment-0828" data-drawer-placement="right" aria-controls="appointment-0828" aria-label="View details for MRD-NG-2026-0828">View Details</button></div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-specialty="general-medicine" data-doctor="emeka-nwosu" data-date="2026-11-30">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0819</th>
+                <td class="min-w-33 font-semibold">Tunde Bakare</td>
+                <td class="min-w-41">Dr. Emeka Nwosu<span class="block muted">General Medicine</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-11-30T10:00+01:00">Mon, 30 Nov 2026 · 10:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0819" data-drawer-show="appointment-0819" data-drawer-placement="right" aria-controls="appointment-0819" aria-label="View details for MRD-NG-2026-0819">View Details</button></div>
+                </td>
+              </tr>
+              <tr data-status="cancelled" data-specialty="orthopedics" data-doctor="ibrahim-danjuma" data-date="2026-11-27">
+                <th scope="row" class="whitespace-nowrap tabular-nums text-[#123C35]">#MRD-NG-2026-0808</th>
+                <td class="min-w-33 font-semibold">Tunde Bakare</td>
+                <td class="min-w-41">Dr. Ibrahim Danjuma<span class="block muted">Orthopedics</span></td>
+                <td class="min-w-39"><time class="tabular-nums" datetime="2026-11-27T11:00+01:00">Fri, 27 Nov 2026 · 11:00 am WAT</time></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">Cancelled</span></td>
+                <td><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></td>
+                <td class="min-w-44">
+                  <div class="flex flex-wrap gap-x-3 gap-y-2"><button class="text-link" type="button" data-drawer-target="appointment-0808" data-drawer-show="appointment-0808" data-drawer-placement="right" aria-controls="appointment-0808" aria-label="View details for MRD-NG-2026-0808">View Details</button></div>
+                </td>
+              </tr>
+              <!-- BACKEND_LOOP_END -->
+            </tbody>
+          </table>
+        </div>
+        <!-- BACKEND_EMPTY_STATE -->
+        <p class="portal-empty panel p-4 small muted" hidden>No appointments are available.</p>
+      </section>
+    </main>
+  </div>
+  <!-- BACKEND_LOOP_START: appointment_detail_drawers -->
+  <aside id="appointment-0845" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0845-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0845</p><h2 id="appointment-0845-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0845" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Pending</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Ngozi Eze</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-09T10:00+01:00">Wed, 9 Dec 2026 · 10:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0844" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0844-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0844</p><h2 id="appointment-0844-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0844" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Pending</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Zainab Abdullahi</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-08T14:00+01:00">Tue, 8 Dec 2026 · 2:00 pm WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0843" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0843-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0843</p><h2 id="appointment-0843-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0843" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-amber-200 bg-amber-50 text-amber-800">Pending</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Tunde Bakare</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Funke Adeyemi</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Dermatology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-14T10:00+01:00">Mon, 14 Dec 2026 · 10:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦20,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0842" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0842-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0842</p><h2 id="appointment-0842-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0842" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Tunde Bakare</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-07T09:00+01:00">Mon, 7 Dec 2026 · 9:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0841" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0841-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0841</p><h2 id="appointment-0841-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0841" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Babatunde Adesina</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-04T14:00+01:00">Fri, 4 Dec 2026 · 2:00 pm WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0840" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0840-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0840</p><h2 id="appointment-0840-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0840" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Ngozi Eze</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-04T11:30+01:00">Fri, 4 Dec 2026 · 11:30 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0839" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0839-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0839</p><h2 id="appointment-0839-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0839" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Confirmed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Zainab Abdullahi</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-04T09:00+01:00">Fri, 4 Dec 2026 · 9:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0838" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0838-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0838</p><h2 id="appointment-0838-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0838" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-sky-200 bg-sky-50 text-sky-800">In Progress</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Tunde Bakare</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-04T08:30+01:00">Fri, 4 Dec 2026 · 8:30 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0837" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0837-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0837</p><h2 id="appointment-0837-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0837" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Babatunde Adesina</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-03T10:00+01:00">Thu, 3 Dec 2026 · 10:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0836" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0836-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0836</p><h2 id="appointment-0836-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0836" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">No-Show</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Zainab Abdullahi</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Adebayo Ogunleye</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Cardiology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-03T11:00+01:00">Thu, 3 Dec 2026 · 11:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Lakeside Specialist Clinic<span class="block font-normal muted">14 Adeola Odeku St, Victoria Island, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦25,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0829" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0829-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0829</p><h2 id="appointment-0829-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0829" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Ngozi Eze</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Hauwa Bello</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Obstetrics &amp; Gynecology</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-01T11:30+01:00">Tue, 1 Dec 2026 · 11:30 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Wuse Specialist Clinic<span class="block font-normal muted">Plot 8 Aminu Kano Crescent, Wuse II, Abuja</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦35,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0828" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0828-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0828</p><h2 id="appointment-0828-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0828" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Zainab Abdullahi</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Chidinma Okafor</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Pediatrics</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-12-01T10:30+01:00">Tue, 1 Dec 2026 · 10:30 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Allen Avenue Family Clinic<span class="block font-normal muted">22 Allen Avenue, Ikeja, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦15,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0819" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0819-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0819</p><h2 id="appointment-0819-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0819" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Completed</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-emerald-200 bg-emerald-50 text-emerald-800">Paid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Tunde Bakare</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Emeka Nwosu</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">General Medicine</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-11-30T10:00+01:00">Mon, 30 Nov 2026 · 10:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Allen Avenue Family Clinic<span class="block font-normal muted">22 Allen Avenue, Ikeja, Lagos</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦12,000</span></dd></div>
+    </dl>
+  </aside>
+  <aside id="appointment-0808" class="portal-drawer fixed inset-y-0 right-0 z-50 translate-x-full overflow-y-auto border-l border-[#E5E2DC] bg-[#FDFCF9] p-5 shadow-sm transition-transform" tabindex="-1" aria-hidden="true" aria-labelledby="appointment-0808-title">
+    <header class="mb-4 flex items-start justify-between gap-3">
+      <div><p class="small muted tabular-nums">#MRD-NG-2026-0808</p><h2 id="appointment-0808-title" class="display mt-1 text-3xl text-[#123C35]">Appointment details</h2></div>
+      <button class="icon-button shrink-0" type="button" data-drawer-hide="appointment-0808" aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="mb-4 flex flex-wrap gap-2"><span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-rose-200 bg-rose-50 text-rose-800">Cancelled</span> <span class="inline-flex w-fit whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-bold border-stone-300 bg-stone-100 text-stone-700">Unpaid</span></div>
+    <dl class="panel divide-y divide-[#E5E2DC] px-4">
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Patient</dt><dd class="small font-semibold wrap-anywhere">Tunde Bakare</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Doctor</dt><dd class="small font-semibold wrap-anywhere">Dr. Ibrahim Danjuma</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Specialty</dt><dd class="small font-semibold wrap-anywhere">Orthopedics</dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Date and time</dt><dd class="small font-semibold wrap-anywhere"><time class="tabular-nums" datetime="2026-11-27T11:00+01:00">Fri, 27 Nov 2026 · 11:00 am WAT</time></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Clinic</dt><dd class="small font-semibold wrap-anywhere">Wuse Specialist Clinic<span class="block font-normal muted">Plot 8 Aminu Kano Crescent, Wuse II, Abuja</span></dd></div>
+      <div class="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-2"><dt class="small muted">Consultation fee</dt><dd class="small font-semibold wrap-anywhere"><span class="tabular-nums">₦30,000</span></dd></div>
+    </dl>
+  </aside>
+  <!-- BACKEND_LOOP_END -->
+  <div id="update-appointment" tabindex="-1" aria-hidden="true" aria-labelledby="update-appointment-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="update-appointment-title" class="display text-3xl text-[#123C35]">Update appointment status</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="update-appointment" aria-label="Close update appointment status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Review the appointment reference and select its new status.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="update-appointment-title">
+        <input type="hidden" name="action" value="update_status">
+        <div class="field">
+          <label for="update-appointment-reference">Appointment reference</label>
+          <input class="control" id="update-appointment-reference" name="appointment_reference" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="new-appointment-status">New status</label>
+          <select class="control" id="new-appointment-status" name="appointment_status" required>
+            <option value="" disabled selected>Select a status</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="no-show">No-Show</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="appointment-status-note">Administrative note (optional)</label>
+          <textarea class="control" id="appointment-status-note" name="status_note" rows="3" maxlength="800"></textarea>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="update-appointment">Close</button>
+          <button class="button" type="submit">Save status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="reassign-doctor" tabindex="-1" aria-hidden="true" aria-labelledby="reassign-doctor-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="reassign-doctor-title" class="display text-3xl text-[#123C35]">Reassign doctor</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="reassign-doctor" aria-label="Close reassign doctor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Select an active doctor. The backend will check the specialty and availability before saving the assignment.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="reassign-doctor-title">
+        <input type="hidden" name="action" value="reassign_doctor">
+        <div class="field">
+          <label for="reassign-appointment-reference">Appointment reference</label>
+          <input class="control" id="reassign-appointment-reference" name="appointment_reference" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="reassign-doctor-id">New doctor</label>
+          <select class="control" id="reassign-doctor-id" name="doctor_id" required>
+            <option value="" disabled selected>Select a doctor</option>
+            <option value="adebayo-ogunleye">Dr. Adebayo Ogunleye · Cardiology</option>
+            <option value="chidinma-okafor">Dr. Chidinma Okafor · Pediatrics</option>
+            <option value="ibrahim-danjuma">Dr. Ibrahim Danjuma · Orthopedics</option>
+            <option value="funke-adeyemi">Dr. Funke Adeyemi · Dermatology</option>
+            <option value="emeka-nwosu">Dr. Emeka Nwosu · General Medicine</option>
+            <option value="hauwa-bello">Dr. Hauwa Bello · Obstetrics &amp; Gynecology</option>
+            <option value="yetunde-akinola">Dr. Yetunde Akinola · Cardiology</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="reassign-doctor">Close</button>
+          <button class="button" type="submit">Reassign doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="cancel-appointment" tabindex="-1" aria-hidden="true" aria-labelledby="cancel-appointment-title" class="hidden fixed inset-0 z-50 items-center justify-center overflow-y-auto p-4">
+    <div class="panel relative max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto p-5 shadow-sm sm:p-6">
+      <header class="flex items-start justify-between gap-3">
+        <h2 id="cancel-appointment-title" class="display text-3xl text-[#123C35]">Cancel appointment</h2>
+        <button class="icon-button shrink-0" type="button" data-modal-hide="cancel-appointment" aria-label="Close cancel appointment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </header>
+      <p class="mt-2 small muted">Record why the appointment is being cancelled.</p>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="cancel-appointment-title">
+        <input type="hidden" name="action" value="cancel_appointment">
+        <div class="field">
+          <label for="cancel-appointment-reference">Appointment reference</label>
+          <input class="control" id="cancel-appointment-reference" name="appointment_reference" type="text" readonly>
+        </div>
+        <div class="field">
+          <label for="cancel-appointment-reason">Cancellation reason</label>
+          <textarea class="control" id="cancel-appointment-reason" name="cancellation_reason" rows="3" maxlength="800" required></textarea>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2">
+          <button class="button button-outline" type="button" data-modal-hide="cancel-appointment">Close</button>
+          <button class="button border-[#9C3F2C]! bg-[#9C3F2C]! hover:bg-[#803424]!" type="submit">Cancel appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

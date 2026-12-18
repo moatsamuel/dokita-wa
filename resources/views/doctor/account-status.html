@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View your dokita wa doctor account status or complete your professional profile.">
+  <title>Doctor account status | dokita wa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <style>
+    [data-account-preview] .doctor-account-state { display: none; }
+    [data-account-preview] .doctor-account-state:target,
+    [data-account-preview]:not(:has(.doctor-account-state:target)) #accreditation-pending {
+      display: block;
+    }
+  </style>
+</head>
+<body class="site-shell">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="brand">
+        <span class="brand-mark">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg>
+        </span>
+        <span class="brand-name">dokita wa</span>
+      </span>
+      <a class="nav-link" href="../auth/login.html">Back to login</a>
+    </div>
+  </header>
+  <!-- Fragments switch sample statuses. The backend removes data-account-preview and renders only the signed-in account's state. -->
+  <main id="main" class="mx-auto w-[calc(100%-2rem)] max-w-2xl py-10 sm:py-14" data-account-preview>
+    <section id="accreditation-pending" class="doctor-account-state panel auth-card mx-auto max-w-lg scroll-mt-4" aria-labelledby="accreditation-title">
+      <header class="auth-intro">
+        <span class="auth-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="M12 8v4l2 1.5"/></svg>
+        </span>
+        <h1 id="accreditation-title" class="display page-title auth-title">Awaiting accreditation</h1>
+        <p class="muted">Your professional profile is awaiting review. The doctor portal will open once your credentials are approved.</p>
+      </header>
+    </section>
+
+    <section id="profile-incomplete" class="doctor-account-state panel auth-card scroll-mt-4" aria-labelledby="profile-title">
+      <header class="auth-intro">
+        <span class="auth-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></svg>
+        </span>
+        <h1 id="profile-title" class="display page-title auth-title">Complete your doctor profile</h1>
+        <p class="muted">Add your professional details so the accreditation team can review your account.</p>
+      </header>
+      <!-- Render without the hidden class when profile submission has a validation error. -->
+      <div id="profile-warning" class="auth-warning small hidden" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.9 2.7 18.1A1.9 1.9 0 0 0 4.4 21h15.2a1.9 1.9 0 0 0 1.7-2.9L13.7 4.9a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4m0 3h.01"/></svg>
+        <p><!-- BACKEND_PROFILE_ERROR: Insert the escaped validation message here. --></p>
+        <button class="icon-button" type="button" data-dismiss-target="#profile-warning" aria-label="Dismiss warning">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <form class="auth-form" action="#" method="POST" aria-labelledby="profile-title">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="field">
+            <label for="setup-phone">Phone number</label>
+            <input class="control tabular-nums" id="setup-phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 803 412 8890" required>
+          </div>
+          <div class="field">
+            <label for="setup-specialty">Specialty</label>
+            <select class="control" id="setup-specialty" name="specialty" required>
+              <option value="" disabled selected>Select a specialty</option>
+              <option value="cardiology">Cardiology</option>
+              <option value="pediatrics">Pediatrics</option>
+              <option value="orthopedics">Orthopedics</option>
+              <option value="dermatology">Dermatology</option>
+              <option value="general-medicine">General Medicine</option>
+              <option value="obstetrics-gynecology">Obstetrics &amp; Gynecology</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="setup-licence">MDCN licence number</label>
+            <input class="control tabular-nums" id="setup-licence" name="mdcn_license_number" type="text" placeholder="MDCN/R/48219" required>
+          </div>
+          <div class="field">
+            <label for="setup-experience">Years of experience</label>
+            <input class="control tabular-nums" id="setup-experience" name="years_experience" type="number" min="0" step="1" required>
+          </div>
+          <div class="field">
+            <label for="setup-consultation-fee">Consultation fee (₦)</label>
+            <input class="control tabular-nums" id="setup-consultation-fee" name="consultation_fee_ngn" type="number" min="0" step="1" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="setup-bio">Professional bio</label>
+          <textarea class="control" id="setup-bio" name="bio" rows="4" maxlength="1000" required></textarea>
+        </div>
+        <button class="button" type="submit">Submit for accreditation</button>
+      </form>
+    </section>
+
+    <section id="blocked" class="doctor-account-state panel auth-card mx-auto max-w-lg scroll-mt-4" aria-labelledby="blocked-title">
+      <header class="auth-intro">
+        <span class="auth-icon bg-rose-50! text-rose-800!">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>
+        </span>
+        <h1 id="blocked-title" class="display page-title auth-title">Account blocked</h1>
+        <p class="muted">Platform access has been disabled for this account. Contact the dokita wa team for help with this decision.</p>
+      </header>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>
