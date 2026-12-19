@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\DoctorProfile;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,15 +16,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(SpecialtySeeder::class);
+
+        $users = User::factory(30)
+            ->sequence(['role' => 'patient'], ['role' => 'doctor'], ['role' => 'admin'])
+            ->create();
+
+        foreach ($users->where('role', 'doctor') as $doctor) {
+            DoctorProfile::factory()->for($doctor)->create();
+        }
 
         // User::factory()->create([
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        // your seeders line up here
-        $this->call([
-            SpecialtySeeder::class
-        ]);
     }
 }

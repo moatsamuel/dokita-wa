@@ -47,4 +47,31 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // how  one user relates with patientprofile : 1 -1
+    function patientprofile(){
+        return $this->hasOne(PatientProfile::class);
+    }
+
+    // how one user relates with DoctorProfile: 1-1
+    function doctorprofile(){
+        return $this->hasOne(DoctorProfile::class);
+    }
+
+
+    // return if  a user that has a role of patient and also has a profile set up in patient_profile table:   can book appointment or not
+    public function can_book_appointment(){
+        return $this->role == "patient"  && 
+        $this->patientprofile()->where('status', 'active')->exists();
+    }
+
+    // a method that return true if a user is a doctor, has profile doctorprofile and has a status of active
+    public function can_doctor()
+    {
+        return $this->role === 'doctor'
+            && $this->doctorprofile()->where('status', 'active')->exists();
+    }
+
+    
+
 }

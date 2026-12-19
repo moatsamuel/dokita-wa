@@ -41,12 +41,14 @@ Route::get('/dashboard', function () {
     };
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-// patients routes
 
+
+// patients routes
 Route::middleware(["auth", "role:patient"])->prefix("/patient/")->group(function(){
     //patient profile routes
     Route::controller(PatientProfileController::class)->prefix("/profile")->group(function(){
         Route::get("/", "edit")->name("patient.profile.show");
+        Route::post("/store", "store")->name("patient.profile.store");
 
     });
 
@@ -60,6 +62,7 @@ Route::middleware(["auth", "role:doctor"])->prefix("/doctor/")->group(function()
     //doctor profile routes
     Route::controller(DoctorProfileController::class)->prefix("/profile")->group(function(){
         Route::get("/", "edit")->name("doctor.profile.show");
+        Route::post("/store", "store")->name("doctor.profile.store");
     });
 
 });

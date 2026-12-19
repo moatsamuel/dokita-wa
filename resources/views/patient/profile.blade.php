@@ -1,7 +1,5 @@
 @extends("layouts.patient")
 
-
-
 @section("main")
     <main id="main" class="portal-main">
       <header class="mb-7 sm:mb-9">
@@ -14,28 +12,39 @@
           <div class="flex items-center gap-4 border-b border-[#E5E2DC] bg-[#E6EFEA] p-5 sm:p-6">
             <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-[#C5D9CD] bg-white font-bold text-[#123C35]" aria-hidden="true">TB</span>
             <div class="min-w-0">
-              <h2 id="patient-name" class="display text-3xl leading-none text-[#123C35]">Tunde Bakare</h2>
+              <h2 id="patient-name" class="display text-3xl leading-none text-[#123C35]">{{ auth()->user()->name}}</h2>
               <p class="mt-1 small muted">Patient account</p>
             </div>
           </div>
           <dl class="p-5 sm:p-6">
             <dt class="small muted">Sign-in email</dt>
-            <dd class="mt-1 small font-semibold wrap-anywhere">tunde.bakare@example.com</dd>
+            <dd class="mt-1 small font-semibold wrap-anywhere"> {{ auth()->user()->email }} </dd>
           </dl>
         </section>
 
-        <form action="#" method="POST" class="grid min-w-0 gap-6" aria-labelledby="profile-title">
+        <form action="{{ route('patient.profile.store') }}" method="POST" class="grid min-w-0 gap-6" aria-labelledby="profile-title">
+          @csrf
           <section class="panel min-w-0 p-5 sm:p-6" aria-labelledby="personal-details-title">
             <h2 id="personal-details-title" class="display text-3xl text-[#123C35] sm:text-4xl">Personal details</h2>
             <div class="mt-5 grid gap-5 sm:grid-cols-2">
               <div class="field">
                 <label for="patient-phone">Phone number</label>
-                <input class="control tabular-nums" id="patient-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="patient-phone-hint" value="+234 803 412 8890" required>
+                <input class="control tabular-nums" id="patient-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="patient-phone-hint"  value="{{ old('phone', auth()->user()->patientprofile?->phone) }}" required>
                 <p id="patient-phone-hint" class="small muted">Include your country code, such as +234.</p>
+                @error("phone")
+                  <p class="text-red-600 bg-red-100">
+                    {{ $message }}
+                  </p>
+                @enderror
               </div>
               <div class="field">
                 <label for="patient-birth-date">Date of birth</label>
-                <input class="control tabular-nums" id="patient-birth-date" name="date_of_birth" type="date" autocomplete="bday" value="1987-05-19" required>
+                <input class="control tabular-nums" id="patient-birth-date" name="date_of_birth" type="date" autocomplete="bday" value="{{ old('date_of_birth', auth()->user()->patientprofile?->date_of_birth) }}" required>
+                 @error("date_of_birth")
+                  <p class="text-red-600 bg-red-100">
+                    {{ $message }}
+                  </p>
+                @enderror
               </div>
               <div class="field">
                 <label for="patient-blood-group">Blood group <span class="muted font-normal">(optional)</span></label>
@@ -54,12 +63,18 @@
               </div>
               <div class="field">
                 <label for="patient-genotype">Genotype <span class="muted font-normal">(optional)</span></label>
-                <input class="control" id="patient-genotype" name="genotype" type="text" autocapitalize="characters" spellcheck="false">
+                <input class="control" id="patient-genotype" name="genotype" type="text" autocapitalize="characters" spellcheck="false" value="{{ old('genotype', auth()->user()->patientprofile?->genotype) }}">
+                 @error("genotype")
+                  <p class="text-red-600 bg-red-100">
+                    {{ $message }}
+                  </p>
+                @enderror
               </div>
             </div>
           </section>
 
-          <section class="panel min-w-0 p-5 sm:p-6" aria-labelledby="health-details-title">
+          {{-- other patient profile information not needed --}}
+          {{-- <section class="panel min-w-0 p-5 sm:p-6" aria-labelledby="health-details-title">
             <h2 id="health-details-title" class="display text-3xl text-[#123C35] sm:text-4xl">Health information</h2>
             <p class="mt-2 small muted">Enter “None” where applicable. Leave a field blank if you’re unsure.</p>
             <div class="mt-5 grid gap-5 sm:grid-cols-2">
@@ -97,12 +112,16 @@
                 <p id="next-of-kin-phone-hint" class="small muted">Include the country code.</p>
               </div>
             </div>
-          </section>
+          </section> --}}
 
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <!-- Enable submission when the patient profile endpoint is connected. -->
-            <button class="button disabled:cursor-not-allowed disabled:border-[#E5E2DC]! disabled:bg-[#E6EFEA]! disabled:text-[#5C635E]!" type="submit" aria-describedby="profile-save-hint" disabled>Save profile</button>
-            <p id="profile-save-hint" class="small muted">Saving will be available when account services are connected.</p>
+            
+            @if(auth()->user()->patientprofile()->exists())
+              <p class="bg-blue-900 text-white text-center p-5">Your Profile is set. Update is coming</p>
+            @else
+            <button class="button" type="submit" aria-describedby="profile-save-hint">Save profile</button>
+            @endif
+            
           </div>
         </form>
       </div>

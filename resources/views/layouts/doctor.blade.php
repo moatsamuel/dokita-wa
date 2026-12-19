@@ -24,8 +24,11 @@
       <h2 id="doctor-desktop-navigation-title" class="mb-2 px-3 text-xs font-bold tracking-wide text-[#5C635E] uppercase">Doctor portal</h2>
       <nav class="grid gap-1" aria-label="Doctor portal navigation">
         <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-[#C5D9CD] bg-[#E6EFEA] font-bold text-[#123C35]" href="{{ route('dashboard') }}" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</a>
+        @if(auth()->user()->can_doctor())
         <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="appointments.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4m-8-4v4M3 10h18m-12 6 2 2 4-4"/></svg> Appointments</a>
         <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="patient-record.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m3 9v-2a4 4 0 0 0-2-3.5"/></svg> Patient records</a>
+
+        @endif
         <a class="flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2 text-sm border-transparent font-semibold text-[#5C635E] hover:bg-[#E6EFEA] hover:text-[#123C35]" href="{{ route('doctor.profile.show') }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg> My profile</a>
       </nav>
     </div>
@@ -52,7 +55,12 @@
         <button type="button" class="icon-button portal-mobile-trigger shrink-0" data-drawer-target="doctor-navigation" data-drawer-toggle="doctor-navigation" data-drawer-placement="left" aria-controls="doctor-navigation" aria-label="Open doctor navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <span class="portal-desktop-context text-sm font-semibold text-[#5C635E]">Doctor portal</span>
         <div class="ml-auto flex min-w-0 items-center justify-end gap-2 sm:gap-4">
+          @if(auth()->user()->can_doctor())
           <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-emerald-200 bg-emerald-50 text-emerald-800">Available</span>
+          @else
+          <span class="inline-flex w-fit rounded-full border px-2.5 py-0.5 text-xs font-bold whitespace-nowrap border-red-200 bg-red-50 text-red-800">Inactive</span>
+          @endif
+
           <button id="doctor-account-button" class="flex min-h-11 items-center gap-2 rounded-lg text-left text-[#123C35]" type="button" data-dropdown-toggle="doctor-account-menu" data-dropdown-placement="bottom-end" aria-controls="doctor-account-menu">
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#E6EFEA] text-xs font-bold text-[#123C35]" aria-hidden="true">AO</span>
             <span class="text-xs font-bold sm:text-sm">{{auth()->user()->name}}</span><span class="portal-desktop-context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>

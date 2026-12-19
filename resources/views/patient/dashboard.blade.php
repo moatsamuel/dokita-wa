@@ -4,9 +4,10 @@
 @section("main")
     <main id="main" class="portal-main">
       <header class="mb-7 sm:mb-9">
-        <h1 class="display portal-title">Welcome, Tunde</h1>
-        <p class="mt-3 max-w-2xl muted">See what’s coming up and keep your appointment details close.</p>
+        <h1 class="display portal-title">Welcome, {{ auth()->user()->name }} </h1>
+        <p class="mt-3 max-w-2xl muted">See what's coming up and keep your appointment details close.</p>
       </header>
+      @if(auth()->user()->can_book_appointment())
       <div class="grid gap-5 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:gap-6">
         <section aria-labelledby="next-appointment-title" class="flex min-w-0 flex-col">
           <div class="mb-3 flex items-baseline justify-between gap-2">
@@ -80,6 +81,13 @@
         <!-- BACKEND_EMPTY_STATE -->
         <p class="portal-empty panel p-4 small muted" hidden>No appointment activity yet.</p>
       </section>
+      @else
+        <div class="py-10 bg-red-100 text-red-800 h-min-100 my-10 text-center">
+            <h1 class="text-3xl text-center"> Oga You are not active currently</h1>
+            <p class="text-xl text-center py-5">You need to update your profile in order to be able to book a doctor. </p>
+            <a href="{{ route('patient.profile.show') }}" class="block text-center py-3 px-5 bg-white mx-auto w-3/5">Update Profile Here </a>
+        </div>
+      @endif
     </main>
 @endsection
   

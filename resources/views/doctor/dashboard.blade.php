@@ -4,9 +4,11 @@
 @section("main")
     <main id="main" class="portal-main">
       <header class="mb-7 sm:mb-9">
-        <h1 class="display portal-title">Welcome, Dr. Ogunleye</h1>
+        <h1 class="display portal-title">Welcome, Dr. {{auth()->user()->name}}</h1>
         <p class="mt-3 max-w-2xl muted">Review appointment requests and your cardiology schedule.</p>
       </header>
+
+      @if(auth()->user()->can_doctor())
       <section aria-label="Practice overview" class="mb-8">
         <ul class="grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 xl:grid-cols-4">
           <!-- BACKEND_LOOP_START: doctor_statistics -->
@@ -120,6 +122,14 @@
           <p class="mt-3 small muted">Changes to appointments require the backend.</p>
         </section>
       </div>
+      @else
+        <div class="py-10 bg-red-100 text-red-800 h-min-100 my-10 text-center">
+            <h1 class="text-3xl text-center"> Oga You are not active currently</h1>
+            <p class="text-xl text-center py-5">You need to update your profile and be activated by an admin </p>
+            <a href="{{ route('doctor.profile.show') }}" class="block text-center py-3 px-5 bg-white mx-auto w-3/5">Update Profile Here </a>
+        </div>
+
+      @endif
     </main>
 @endsection
 
