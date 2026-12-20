@@ -3,17 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Appointment extends Model
 {
-    // how a single appointment relates with a patientprofile
-    public function patientprofile(){
-        return $this->belongsTo(PatientProfile::class);
+    public function patientprofile(): BelongsTo
+    {
+        return $this->belongsTo(PatientProfile::class, 'patient_profile_id');
     }
 
-    // how a single appointment relates with a doctorprofile
-    public function doctorprofile(){
-        return $this->belongsTo(DoctorProfile::class);
+    public function doctorprofile(): BelongsTo
+    {
+        return $this->belongsTo(DoctorProfile::class, 'doctor_profile_id');
     }
 
 }

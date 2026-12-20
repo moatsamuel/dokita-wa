@@ -72,6 +72,22 @@ class User extends Authenticatable
             && $this->doctorprofile()->where('status', 'active')->exists();
     }
 
+
+    public function initials()
+    {
+        $names = explode(' ', trim($this->name));
+
+        $initials = '';
+
+        foreach ($names as $name) {
+            if (!empty($name)) {
+                $initials .= strtoupper(substr($name, 0, 1));
+            }
+        }
+
+        return $initials;
+    }
+
     
 
 }

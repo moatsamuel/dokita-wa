@@ -71,7 +71,10 @@ Route::middleware(["auth", "role:doctor"])->prefix("/doctor/")->group(function()
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
+    Route::get('/patients/{patient}', [PatientController::class, 'show'])->whereNumber('patient')->name('patients.show');
     Route::get('/doctors', [DoctorController::class, 'index'])->name('doctors.index');
+    Route::get('/doctors/{doctor}', [DoctorController::class, 'show'])->whereNumber('doctor')->name('doctors.show');
+    Route::patch('/doctors/{doctor}/approve', [DoctorController::class, 'approve'])->whereNumber('doctor')->name('doctors.approve');
 });
 
 require __DIR__.'/auth.php';

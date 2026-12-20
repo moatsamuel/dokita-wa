@@ -4,14 +4,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PatientProfile extends Model
 {
     /** @use HasFactory<\Database\Factories\PatientProfileFactory> */
     use HasFactory;
-    // how a patientProfile relates with a user: 1-1
-    function user(){
-        $this->belongsTo(User::class);
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     // how a patientprofile relates with appointments
