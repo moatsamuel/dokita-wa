@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\PatientController;
 use App\Http\Controllers\Doctor\DoctorProfileController;
+use App\Http\Controllers\DoctorController AS SDC; // Site Doctor Controller
 use App\Http\Controllers\Patient\PatientProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,9 +17,10 @@ Route::get('/contact', function () {
 });
 
 // doctors listing page
-Route::get('/doctors', function () {
-    return view('doctors');
-});
+Route::get('/doctors',  [SDC::class, "index"])->name("site.doctor.index");
+// doctor listing detail page: get me a doctor with the slug(a db table column )
+Route::get('/doctor/{doctor:slug}', [SDC::class, "show"])->name("site.doctor.show");
+
 
 // specialist listing page
 Route::get('/specialties', function () {
