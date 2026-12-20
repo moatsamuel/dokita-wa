@@ -36,7 +36,7 @@ class AppointmentController extends Controller
             'date' => ['required', Rule::date()->after(today(Appointment::BOOKING_TIMEZONE)->addDays(7))],
             'visit_reason' => ['required', 'string', 'min:10', 'max:1000'],
         ], [
-            'date.after' => 'Choose a date and time at least seven days from today.',
+            'date.after' => 'Oga, Choose a date and time at least seven days from today.',
         ]);
 
         $ap = new Appointment;
@@ -51,9 +51,20 @@ class AppointmentController extends Controller
         
         return redirect()->route('dashboard')->with('success', 'Appointment request submitted.');
     }
-    // a method that fetches a patient's list of appointments and return it to GUI
-    public function index(){
+    public function index(Request $request): View
+    {
+        $patient = $request->user()->patientprofile;
+        $appointments = null;
 
+        if ($patient) {
+            $appointments = $patient->appointments()
+                ->with(['doctorprofile.user', 'doctorprofile.specialty'])
+                ->latest()
+                ->orderByDesc('id')
+                ->paginate(10);
+        }
+
+        return view('patient.appointments', compact('appointments'));
     }
 
 }

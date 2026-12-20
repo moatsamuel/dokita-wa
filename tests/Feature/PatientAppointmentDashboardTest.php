@@ -106,6 +106,71 @@ class PatientAppointmentDashboardTest extends TestCase
         $this->assertDatabaseCount('appointments', 0);
     }
 
+    public function test_patient_can_browse_all_their_bookings_across_pages(): void
+    {
+        $patient = $this->createProfile('Patient With History');
+        $otherPatient = $this->createProfile('Other History Patient');
+        $doctor = DoctorProfile::factory()->create();
+        $historyUrl = route('patient.appointment.index');
+        $nextPageUrl = route('patient.appointment.index', ['page' => 2]);
+
+        $this->createBooking($patient, $doctor, 'EARLIEST-BOOKING', '2026-11-01 09:00:00', [
+            'status' => 'completed',
+            'final_appointment_date' => '2026-11-01 15:15:00',
+        ]);
+
+        for ($number = 1; $number <= 9; $number++) {
+            $this->createBooking($patient, $doctor, 'HISTORY-'.$number, '2026-12-01 09:00:00', ['status' => 'no_show']);
+        }
+
+        $this->createBooking($patient, $doctor, 'LATEST-BOOKING', '2026-12-01 09:00:00', [
+            'status' => 'cancelled',
+            'doctor_proposed_appointment_date' => '2026-12-03 11:30:00',
+        ]);
+        $this->createBooking($otherPatient, $doctor, 'PRIVATE-BOOKING', '2026-12-04 09:00:00');
+
+        $this->actingAs($patient->user)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee($historyUrl);
+
+        $patient->forceFill(['status' => 'inactive'])->save();
+
+        $this->get($historyUrl)
+            ->assertOk()
+            ->assertSee('LATEST-BOOKING')
+            ->assertSee('Cancelled')
+            ->assertSee('No show')
+            ->assertSee($doctor->user->name)
+            ->assertSee('11:30 am WAT')
+            ->assertSee($nextPageUrl)
+            ->assertDontSee('EARLIEST-BOOKING')
+            ->assertDontSee('PRIVATE-BOOKING');
+
+        $this->get($nextPageUrl)
+            ->assertOk()
+            ->assertSee('EARLIEST-BOOKING')
+            ->assertSee('Completed')
+            ->assertSee('3:15 pm WAT')
+            ->assertDontSee('LATEST-BOOKING')
+            ->assertDontSee('PRIVATE-BOOKING');
+    }
+
+    public function test_history_handles_empty_profiles_and_requires_a_patient_login(): void
+    {
+        $historyUrl = route('patient.appointment.index');
+        $this->get($historyUrl)->assertRedirect(route('login'));
+
+        $this->actingAs(User::factory()->create(['role' => 'doctor']))
+            ->get($historyUrl)->assertRedirect(route('dashboard'));
+
+        $this->actingAs(User::factory()->create(['role' => 'patient']))
+            ->get($historyUrl)->assertOk()->assertSee('Set up your patient profile');
+
+        $patient = $this->createProfile('Patient Without Bookings');
+        $this->actingAs($patient->user)->get($historyUrl)->assertOk()
+            ->assertSee('You haven’t booked any appointments yet.');
+    }
+
     private function createProfile(string $name): PatientProfile
     {
         $user = User::factory()->create(['role' => 'patient', 'name' => $name]);
