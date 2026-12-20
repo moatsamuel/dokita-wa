@@ -9,7 +9,7 @@
       <!-- BACKEND_LOOP_START: doctor_profiles -->
       <article id="adebayo-ogunleye" class="profile" aria-labelledby="adebayo-ogunleye-name">
         <header class="panel profile-head">
-          <span class="avatar sage" aria-hidden="true">AO</span>
+          <span class="avatar sage" aria-hidden="true"> {{ $doctor->user->initials() }} </span>
           <div>
             <p class="specialty-pill">{{ $doctor->specialty->name }}</p>
             <h1 id="adebayo-ogunleye-name" class="display page-title">Dr. {{$doctor->user->name}}</h1>
@@ -41,8 +41,8 @@
             </p>
             <!-- BACKEND_EMPTY_STATE -->
             
-            <a class="button" href=""> Book Appointment</a>
-            
+            <a class="button" href="{{ route('patient.appointment.create', ["doctorslug"=>$doctor->slug]) }}"> Book Appointment</a>
+
           </section>
         </div>
       </article>

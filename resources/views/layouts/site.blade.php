@@ -23,8 +23,14 @@
         <a class="nav-link" href="/contact">Contact</a>
       </nav>
       <div class="desktop-actions">
-        <a class="nav-link" href="/login">Log in</a>
-        <a class="button" href="/register">Register</a>
+        @guest
+          <a class="nav-link" href="/login">Log in</a>
+          <a class="button" href="/register">Register</a>
+        @endguest
+        @auth
+          <a class="nav-link" href="/dashboard">{{auth()->user()->role}} dashboard </a>
+        @endauth
+        
       </div>
       <button type="button" class="menu-button" data-collapse-toggle="mobile-navigation" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
@@ -33,8 +39,14 @@
       <a class="nav-link" href="/doctors">Find a doctor</a>
       <a class="nav-link" href="/specialties">Specialties</a>
       <a class="nav-link" href="/contact">Contact</a>
-      <a class="nav-link" href="/login">Log in</a>
-      <a class="nav-link" href="/register">Register</a>
+      @guest
+        <a class="nav-link" href="/login">Log in</a>
+        <a class="nav-link" href="/register">Register</a>
+      @endguest
+      @auth
+        <a class="nav-link" href="/dashboard">{{auth()->user()->role}} Dashboard</a>
+      @endauth
+      
     </nav>
   </header>
 

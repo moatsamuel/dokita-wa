@@ -37,7 +37,7 @@
         @forelse($doctors as $doctor)
         <li class="panel doctor-card" data-specialty="cardiology" data-availability="week">
           <div class="flex items-center gap-3">
-            <span class="avatar sage" aria-hidden="true"> OA </span>
+            <span class="avatar sage" aria-hidden="true"> {{ $doctor->user->initials() }} </span>
             <span class="specialty-pill">{{ $doctor->specialty->name  }} </span>
           </div>
           <h3 class="doctor-name">Dr. {{$doctor->user->name }}</h3>

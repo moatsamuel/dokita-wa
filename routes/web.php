@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\PatientController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Doctor\DoctorProfileController;
 use App\Http\Controllers\DoctorController AS SDC; // Site Doctor Controller
+use App\Http\Controllers\Patient\AppointmentController;
 use App\Http\Controllers\Patient\PatientProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,15 +35,8 @@ Route::get('/doctor/profile', function () {
 });
 
 
-
-Route::get('/dashboard', function () {
-    return match (auth()->user()->role) {
-        'patient' => view('patient.dashboard'),
-        'doctor' => view('doctor.dashboard'),
-        'admin' => view('admin.dashboard'),
-        default => redirect('/'),
-    };
-})->middleware(['auth', 'verified'])->name('dashboard');
+// Dashboard: for patient|doctor|admin
+Route::get('/dashboard', DashboardController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 
 
@@ -51,6 +46,12 @@ Route::middleware(["auth", "role:patient"])->prefix("/patient/")->group(function
     Route::controller(PatientProfileController::class)->prefix("/profile")->group(function(){
         Route::get("/", "edit")->name("patient.profile.show");
         Route::post("/store", "store")->name("patient.profile.store");
+
+        Route::get("appointment/{doctorslug}/book", [AppointmentController::class, "create"])->name("patient.appointment.create");
+
+        Route::post("appointment/{doctorslug}/book", [AppointmentController::class, "save"])->name("patient.appointment.save");
+        Route::get("appointment/all", [AppointmentController::class, "index"])->name("patient.appointment.index");
+
 
     });
 
@@ -70,7 +71,7 @@ Route::middleware(["auth", "role:doctor"])->prefix("/doctor/")->group(function()
 });
 
 
-
+// admin side
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
     Route::get('/patients/{patient}', [PatientController::class, 'show'])->whereNumber('patient')->name('patients.show');

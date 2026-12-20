@@ -108,6 +108,7 @@ class AdminPatientDirectoryTest extends TestCase
             'doctor_profile_id' => $doctor->id,
             'visit_reason' => 'Follow-up consultation',
             'consultation_fee' => 25000,
+            'patient_proposed_appointment_date' => '2026-01-10 12:00:00',
             'status' => 'completed',
             'created_at' => '2026-01-01 12:00:00',
         ]);
